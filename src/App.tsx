@@ -3,6 +3,7 @@ import { Hero } from './sections/Hero'
 import { Identity } from './sections/Identity'
 import { LogoCloud } from './sections/LogoCloud'
 import { Nav } from './sections/Nav'
+import { Rentals } from './sections/Rentals'
 import { Team } from './sections/Team'
 
 // A short brand stack, not a sales page. Remove or reorder lines freely;
@@ -16,6 +17,7 @@ export function App() {
         <LogoCloud />
         <Identity />
         <Team />
+        <Rentals />
       </main>
       <Footer />
     </>

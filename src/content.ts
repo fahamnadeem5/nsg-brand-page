@@ -15,6 +15,7 @@ export const nav = {
     { label: 'Identity', href: '#identity' },
     { label: 'Wings', href: '#wings' },
     { label: 'Council', href: '#team' },
+    { label: 'Rentals', href: '#rentals' },
   ],
   session: '2026 / 27',
 }
@@ -90,12 +91,38 @@ export const team = {
   roles: ['President', 'Vice President', 'General Secretary', 'Treasurer', 'Director of Events', 'Director of Welfare'],
 }
 
+export const rentals = {
+  eyebrow: 'NSG Rentals',
+  title: 'Rent a space at NSG.',
+  description: 'NSG Rentals opens campus spaces for events and activities. Pick your campus and send a request.',
+  campuses: [
+    {
+      name: 'Clifton campus',
+      title: 'Clifton campus',
+      description: 'Book a space at the Clifton campus for your event, drive or meeting.',
+      link: {
+        label: 'Rent a space at the Clifton campus',
+        href: 'https://forms.gle/dqEYmsPTnuEjedP87',
+      },
+      pending: '',
+    },
+    {
+      name: 'Bahadurabad campus',
+      title: 'Bahadurabad campus',
+      description: 'Book a space at the Bahadurabad campus for your event, drive or meeting.',
+      link: null,
+      pending: 'Rental link coming soon.',
+    },
+  ],
+}
+
 export const footer = {
   blurb: 'A sample brand page for the Nixor Student Government. Not an official Nixor College website.',
   links: [
     { label: 'The identity', href: '#identity' },
     { label: 'The wings', href: '#wings' },
     { label: 'The council', href: '#team' },
+    { label: 'NSG Rentals', href: '#rentals' },
   ],
   legal: `© ${new Date().getFullYear()} Nixor Student Government · Sample page`,
 }
