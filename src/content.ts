@@ -12,29 +12,27 @@ export const brand = {
 
 export const nav = {
   links: [
+    { label: 'Home', href: '#top' },
     { label: 'Identity', href: '#identity' },
     { label: 'Wings', href: '#wings' },
-    { label: 'Council', href: '#team' },
-    { label: 'Rentals', href: '#rentals' },
+    { label: 'Our Team', href: '#team' },
+    { label: 'NSG Rentals', href: '#rentals' },
   ],
+  cta: { label: 'Rent a Space', href: '#rentals' },
   session: '2026 / 27',
 }
 
 export const hero = {
-  badge: 'Nixor College · Karachi',
-  name: 'Nixor Student Government',
-  mark: 'NSG',
-  title: 'One campus. One voice. One standard.',
-  highlight: 'One standard.',
-  description:
-    'NSG is the student body of Nixor College. A mark for the students who set the tone, keep their word and carry the campus with them.',
-  // Photo 1 sits behind the hero as a translucent backdrop.
+  tagline: 'Here to Serve!',
+  title: 'Nixor Student Government',
+  description: 'The student body of Nixor College. One campus. One voice. One standard.',
+  // Photo 1 sits behind the hero as a full-bleed backdrop.
   backdrop: '/team/cabinet-1.jpg',
   backdropAlt: 'The NSG cabinet on campus at Nixor College',
   footnote: 'Sample brand page. Not an official Nixor College website.',
   links: [
-    { label: 'The identity', href: '#identity' },
-    { label: 'The council', href: '#team' },
+    { label: 'Rent a Space', href: '#rentals' },
+    { label: 'Our Team', href: '#team' },
   ],
   session: 'Session 2026 — 2027',
 }

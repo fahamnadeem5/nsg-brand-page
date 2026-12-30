@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { Logo } from '../components/Logo'
+import { Container } from '../components/Container'
 import { nav } from '../content'
 import { cx } from '../lib/cx'
 
@@ -25,44 +26,44 @@ export function Nav() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-      <motion.nav
-        initial={{ y: -16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={cx(
-          'relative flex h-14 w-full max-w-[1120px] items-center justify-between rounded-control-lg px-3 pl-4 transition-[background-color,box-shadow] duration-300',
-          scrolled || open ? 'depth bg-bg/70 shadow-[0_10px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl' : 'bg-transparent',
-        )}
-      >
+    <header
+      className={cx(
+        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+        scrolled || open ? 'border-b border-line bg-bg/85 backdrop-blur-xl' : 'bg-transparent',
+      )}
+    >
+      <Container className="relative flex h-[72px] items-center justify-between gap-4">
         <Logo />
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {nav.links.map((link) => (
             <li key={link.label}>
               <a
                 href={link.href}
-                className="inline-flex h-9 items-center rounded-[12px] px-3 text-[14px] text-muted transition-colors hover:bg-white/[0.06] hover:text-fg"
+                className="inline-flex h-9 items-center rounded-full px-3.5 text-[14px] font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white"
               >
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
-        <span className="hidden items-center gap-2 md:flex">
-          <span className="depth relative inline-flex h-9 items-center rounded-[12px] bg-white/[0.04] px-3.5 text-[12px] font-medium uppercase tracking-[0.18em] text-fg/80">
-            {nav.session}
-          </span>
+        <span className="flex items-center gap-2">
+          <a
+            href={nav.cta.href}
+            className="inline-flex h-10 items-center rounded-full bg-accent px-5 text-[12px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_10px_24px_-12px_rgb(226_55_47/0.9)] transition-colors hover:bg-[#f0453d]"
+          >
+            {nav.cta.label}
+          </a>
+          <button
+            type="button"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="grid size-10 place-items-center rounded-full text-white transition-colors hover:bg-white/[0.08] lg:hidden"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
         </span>
-        <button
-          type="button"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="grid size-9 place-items-center rounded-[12px] text-fg transition-colors hover:bg-white/[0.06] md:hidden"
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
-      </motion.nav>
+      </Container>
 
       <AnimatePresence>
         {open && (
@@ -72,24 +73,26 @@ export function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="depth absolute inset-x-4 top-[76px] rounded-card bg-surface p-3 shadow-glow md:hidden"
+            className="border-t border-line bg-bg/95 backdrop-blur-xl lg:hidden"
           >
-            <ul className="flex flex-col">
-              {nav.links.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="flex h-12 items-center rounded-control px-3 text-[16px] text-fg transition-colors hover:bg-white/[0.06]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-1 border-t border-line px-3 pt-3 text-[12px] uppercase tracking-[0.18em] text-faint">
-              Session {nav.session}
-            </p>
+            <Container className="py-3">
+              <ul className="flex flex-col">
+                {nav.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="flex h-12 items-center rounded-control px-3 text-[16px] text-fg transition-colors hover:bg-white/[0.06]"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-1 border-t border-line px-3 pt-3 pb-1 text-[12px] uppercase tracking-[0.18em] text-faint">
+                Session {nav.session}
+              </p>
+            </Container>
           </motion.div>
         )}
       </AnimatePresence>
