@@ -6,3 +6,8 @@ dist
 !.dev.vars.example
 .DS_Store
 *.log
+/freebuff-sites-build/
+
+# Local archive and screenshots
+/nsg-brand-page.zip
+/nsg-*.png

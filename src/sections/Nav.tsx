@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { nav } from '../content'
 import { cx } from '../lib/cx'
@@ -49,14 +48,11 @@ export function Nav() {
             </li>
           ))}
         </ul>
-        <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" href={nav.signIn.href} className="h-9 px-3 text-[14px]">
-            {nav.signIn.label}
-          </Button>
-          <Button href={nav.cta.href} className="h-9 rounded-[12px] px-4 text-[14px]">
-            {nav.cta.label}
-          </Button>
-        </div>
+        <span className="hidden items-center gap-2 md:flex">
+          <span className="depth relative inline-flex h-9 items-center rounded-[12px] bg-white/[0.04] px-3.5 text-[12px] font-medium uppercase tracking-[0.18em] text-fg/80">
+            {nav.session}
+          </span>
+        </span>
         <button
           type="button"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -91,14 +87,9 @@ export function Nav() {
                 </li>
               ))}
             </ul>
-            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-line pt-3">
-              <Button variant="secondary" href={nav.signIn.href} onClick={() => setOpen(false)}>
-                {nav.signIn.label}
-              </Button>
-              <Button href={nav.cta.href} onClick={() => setOpen(false)}>
-                {nav.cta.label}
-              </Button>
-            </div>
+            <p className="mt-1 border-t border-line px-3 pt-3 text-[12px] uppercase tracking-[0.18em] text-faint">
+              Session {nav.session}
+            </p>
           </motion.div>
         )}
       </AnimatePresence>

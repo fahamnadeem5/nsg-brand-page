@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#ffffff"/>
+  <text x="256" y="212" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="600" letter-spacing="0.5" fill="#8e1b1b">Nixor College</text>
+  <g transform="translate(64 252) scale(3.84)">
+    <path fill="#8e1b1b" d="M99 14.5C91 11.4 80 9.4 69 8.8C66 6.4 62 3.8 57 2.2C55.5 4.6 53 6.6 50 8.4C43 8.5 36 8.2 29 8.8C22 5.4 14 2.6 5 1C9 4.8 14 9 19 13.4C14.6 18.6 11 24.4 8 30.5C15 27.2 22.6 21.6 29.4 16.8C37 18.4 43 18.8 48 18.9C50.6 22.6 52.4 26.4 54.5 29.8C56.6 26 58.8 22.4 60.6 18.8C74 18.6 88.6 17.2 99 14.5Z"/>
+  </g>
+</svg>

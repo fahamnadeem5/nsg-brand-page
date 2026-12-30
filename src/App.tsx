@@ -1,18 +1,12 @@
-import { Cta } from './sections/Cta'
-import { Faq } from './sections/Faq'
-import { Features } from './sections/Features'
 import { Footer } from './sections/Footer'
 import { Hero } from './sections/Hero'
+import { Identity } from './sections/Identity'
 import { LogoCloud } from './sections/LogoCloud'
-import { Metrics } from './sections/Metrics'
 import { Nav } from './sections/Nav'
-import { Pricing } from './sections/Pricing'
-import { Showcase } from './sections/Showcase'
-import { Steps } from './sections/Steps'
-import { Testimonials } from './sections/Testimonials'
+import { Team } from './sections/Team'
 
-// The page is a stack of independent sections. Remove or reorder freely;
-// copy for each lives in src/content.ts.
+// A short brand stack, not a sales page. Remove or reorder lines freely;
+// copy for each section lives in src/content.ts.
 export function App() {
   return (
     <>
@@ -20,14 +14,8 @@ export function App() {
       <main>
         <Hero />
         <LogoCloud />
-        <Features />
-        <Steps />
-        <Showcase />
-        <Metrics />
-        <Testimonials />
-        <Pricing />
-        <Faq />
-        <Cta />
+        <Identity />
+        <Team />
       </main>
       <Footer />
     </>
