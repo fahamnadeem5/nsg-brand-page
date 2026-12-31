@@ -1,24 +1,74 @@
+import { useEffect } from 'react'
+
+import { Container } from './components/Container'
+import { findEvent } from './events'
+import { Link, usePathname } from './lib/router'
+import { EventPage } from './pages/EventPage'
+import { Events } from './pages/Events'
 import { Footer } from './sections/Footer'
 import { Hero } from './sections/Hero'
 import { Identity } from './sections/Identity'
 import { LogoCloud } from './sections/LogoCloud'
 import { Nav } from './sections/Nav'
 import { Rentals } from './sections/Rentals'
-import { Team } from './sections/Team'
 
-// A short brand stack, not a sales page. Remove or reorder lines freely;
-// copy for each section lives in src/content.ts.
+function Home() {
+  return (
+    <main>
+      <Hero />
+      <LogoCloud />
+      <Identity />
+      <Rentals />
+    </main>
+  )
+}
+
+function NotFound() {
+  return (
+    <main className="bg-bg pt-[73px]">
+      <Container className="flex min-h-[60svh] flex-col items-center justify-center py-20 text-center">
+        <p className="text-[13px] font-medium text-accent">404</p>
+        <h1 className="mt-3 text-[36px] font-bold tracking-[-0.03em] sm:text-[48px]">This page does not exist.</h1>
+        <p className="mt-4 text-[16px] text-muted">Check the link, or go back to the home page.</p>
+        <Link
+          to="/"
+          className="mt-8 inline-flex h-12 items-center rounded-full bg-accent px-6 text-[13px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#f0453d]"
+        >
+          Go to home
+        </Link>
+      </Container>
+    </main>
+  )
+}
+
 export function App() {
+  const pathname = usePathname()
+  const path = pathname.replace(/\/+$/, '') || '/'
+
+  let page = <NotFound />
+  let title = 'NSG · Nixor Student Government'
+
+  if (path === '/') {
+    page = <Home />
+  } else if (path === '/events') {
+    page = <Events />
+    title = 'Events · NSG'
+  } else if (path.startsWith('/events/')) {
+    const event = findEvent(decodeURIComponent(path.slice('/events/'.length)))
+    if (event) {
+      page = <EventPage event={event} />
+      title = `${event.name} · NSG Events`
+    }
+  }
+
+  useEffect(() => {
+    document.title = title
+  }, [title])
+
   return (
     <>
       <Nav />
-      <main>
-        <Hero />
-        <LogoCloud />
-        <Identity />
-        <Team />
-        <Rentals />
-      </main>
+      {page}
       <Footer />
     </>
   )

@@ -1,12 +1,35 @@
 @import 'tailwindcss';
 
 /*
+  Century Gothic is a licensed font, so it is not loaded from Google Fonts.
+  To use it, put the licensed files in public/fonts with these names:
+    /fonts/century-gothic-regular.woff2
+    /fonts/century-gothic-bold.woff2
+  If a file is missing, the browser falls back to an installed Century Gothic,
+  then to Questrial (Google Fonts, see index.html), then to sans-serif.
+*/
+@font-face {
+  font-family: 'NSG Century';
+  src: url('/fonts/century-gothic-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NSG Century';
+  src: url('/fonts/century-gothic-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
   Design tokens. Everything rounded is a squircle (see the global rule below),
   so radii run a step larger than a plain border-radius would. The palette is
   a warm near-black with a crimson gradient: Nixor red, a coral and an amber.
 */
 @theme {
-  --font-sans: 'Century Gothic', 'Google Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'NSG Century', 'Century Gothic', 'Questrial', sans-serif;
 
   --color-bg: #0b0707;
   --color-surface: #130c0c;

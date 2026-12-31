@@ -1,8 +1,8 @@
 // All copy lives here so the page can be re-themed without touching layout.
-// Sections read from this file; remove a section by deleting it from App.tsx.
 //
-// This is a SAMPLE brand page for the Nixor Student Government (NSG). Names,
-// numbers and events are placeholders, not real data from Nixor College.
+// This is a brand page for the Nixor Student Government (NSG). Event text
+// lives in src/events.ts. Names, numbers and events that are in [brackets]
+// are placeholders, not real data from Nixor College.
 
 export const brand = {
   name: 'Nixor Student Government',
@@ -10,15 +10,21 @@ export const brand = {
   tagline: 'One campus. One voice. One standard.',
 }
 
+export const instagram = {
+  label: 'Instagram',
+  // Replace with the final NSG Instagram link if it changes.
+  href: 'https://www.instagram.com/nixorgov/',
+}
+
 export const nav = {
   links: [
-    { label: 'Home', href: '#top' },
-    { label: 'Identity', href: '#identity' },
-    { label: 'Wings', href: '#wings' },
-    { label: 'Our Team', href: '#team' },
-    { label: 'NSG Rentals', href: '#rentals' },
+    { label: 'Home', href: '/#top' },
+    { label: 'Identity', href: '/#identity' },
+    { label: 'Wings', href: '/#wings' },
+    { label: 'Events', href: '/events' },
+    { label: 'NSG Rentals', href: '/#rentals' },
   ],
-  cta: { label: 'Rent a Space', href: '#rentals' },
+  cta: { label: 'Rent a Space', href: '/#rentals' },
   session: '2026 / 27',
 }
 
@@ -26,13 +32,13 @@ export const hero = {
   tagline: 'Here to Serve!',
   title: 'Nixor Student Government',
   description: 'The student body of Nixor College. One campus. One voice. One standard.',
-  // Photo 1 sits behind the hero as a full-bleed backdrop.
+  // Team photo. It shows at full width and natural aspect ratio, below the navbar.
   backdrop: '/team/cabinet-1.jpg',
   backdropAlt: 'The NSG cabinet on campus at Nixor College',
   footnote: 'Sample brand page. Not an official Nixor College website.',
   links: [
-    { label: 'Rent a Space', href: '#rentals' },
-    { label: 'Our Team', href: '#team' },
+    { label: 'Rent a Space', href: '#rentals', primary: true },
+    { label: 'See Events', href: '/events', primary: false },
   ],
   session: 'Session 2026 — 2027',
 }
@@ -66,61 +72,53 @@ export const identity = {
   ],
 }
 
-export const team = {
-  eyebrow: 'The council',
-  title: 'The people behind the mark.',
-  description: 'The cabinet that carries NSG this session. One body, one standard.',
-  captionNote: 'Session 2026 to 2027',
-  // Both group photos sit at these paths in the public/team/ folder.
-  // Photo 1 (landscape) also shows as the translucent hero backdrop.
-  photos: [
-    {
-      src: '/team/cabinet-1.jpg',
-      alt: 'Student government cabinet group photo under the wooden roof at Nixor College',
-      caption: 'The cabinet, on campus',
-    },
-    {
-      src: '/team/cabinet-2.jpg',
-      alt: 'Council members on the outdoor stairs at Nixor College',
-      caption: 'Council members on the steps',
-      tall: true,
-    },
-  ],
-  roles: ['President', 'Vice President', 'General Secretary', 'Treasurer', 'Director of Events', 'Director of Welfare'],
+export type RentalButton = {
+  label: string
+  // Set to null to show the button as disabled with "Coming soon".
+  href: string | null
 }
 
 export const rentals = {
   eyebrow: 'NSG Rentals',
   title: 'Rent a space at NSG.',
-  description: 'NSG Rentals opens campus spaces for events and activities. Pick your campus and send a request.',
+  description: 'NSG Rentals opens campus spaces, rooms and equipment for events and activities. Pick your campus and send a request.',
   campuses: [
     {
       name: 'Clifton campus',
       title: 'Clifton campus',
-      description: 'Book a space at the Clifton campus for your event, drive or meeting.',
-      link: {
-        label: 'Rent a space at the Clifton campus',
-        href: 'https://forms.gle/dqEYmsPTnuEjedP87',
-      },
-      pending: '',
+      description: 'Book a space and equipment at the Clifton campus for your event, drive or meeting.',
+      buttons: [
+        {
+          label: 'Book Space & Equipment',
+          href: 'https://forms.gle/dqEYmsPTnuEjedP87',
+        },
+      ] satisfies RentalButton[],
     },
     {
       name: 'Bahadurabad campus',
       title: 'Bahadurabad campus',
-      description: 'Book a space at the Bahadurabad campus for your event, drive or meeting.',
-      link: null,
-      pending: 'Rental link coming soon.',
+      description: 'Book a room or equipment at the Bahadurabad campus for your event, drive or meeting.',
+      buttons: [
+        {
+          label: 'Book a Room',
+          href: 'https://docs.google.com/forms/u/1/d/e/1FAIpQLSf-HKnph3tSbzbHcq0HyS6Fs0PaonZmGYD8sex-AUQcTBZ48g/viewform?usp=sharing&ouid=115582146743528982067',
+        },
+        {
+          label: 'Book Equipment',
+          href: 'https://docs.google.com/forms/u/1/d/e/1FAIpQLScUm4Nx3sClS_yQym83GX9PiZ8MgbjP8pTh_lK2nOQZuvCf0Q/viewform?usp=sharing&ouid=115582146743528982067',
+        },
+      ] satisfies RentalButton[],
     },
   ],
 }
 
 export const footer = {
-  blurb: 'A sample brand page for the Nixor Student Government. Not an official Nixor College website.',
+  blurb: 'A brand page for the Nixor Student Government. Not an official Nixor College website.',
   links: [
-    { label: 'The identity', href: '#identity' },
-    { label: 'The wings', href: '#wings' },
-    { label: 'The council', href: '#team' },
-    { label: 'NSG Rentals', href: '#rentals' },
+    { label: 'The identity', href: '/#identity' },
+    { label: 'The wings', href: '/#wings' },
+    { label: 'Events', href: '/events' },
+    { label: 'NSG Rentals', href: '/#rentals' },
   ],
-  legal: `© ${new Date().getFullYear()} Nixor Student Government · Sample page`,
+  legal: `© ${new Date().getFullYear()} Nixor Student Government`,
 }

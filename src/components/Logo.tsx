@@ -1,5 +1,6 @@
 import { cx } from '../lib/cx'
 import { brand } from '../content'
+import { usePathname } from '../lib/router'
 
 // The NSG logo (shark emblem over the NSG wordmark) sits on a white tile so it
 // reads on the dark page, the same way the Nixor College mark did.
@@ -19,8 +20,13 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 export function Logo({ className }: { className?: string }) {
+  const pathname = usePathname().replace(/\/+$/, '') || '/'
   return (
-    <a href="#top" aria-label={brand.name} className={cx('inline-flex items-center gap-2.5 text-fg', className)}>
+    <a
+      href={pathname === '/' ? '#top' : '/#top'}
+      aria-label={brand.name}
+      className={cx('inline-flex items-center gap-2.5 text-fg', className)}
+    >
       <LogoMark />
       <span className="flex flex-col leading-none">
         <span className="text-[16px] font-bold tracking-[0.02em]">{brand.short}</span>

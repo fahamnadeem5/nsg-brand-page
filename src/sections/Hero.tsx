@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 
 import { Container } from '../components/Container'
+import { Link } from '../lib/router'
 import { brand, hero } from '../content'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -22,26 +23,28 @@ function CabinetPhoto({ className }: { className?: string }) {
 }
 
 /*
-  The cabinet photo is 1280x960 (4:3), with two rows of people: the standing
-  row's faces end at 47% of the photo and the seated row's heads start at 62%.
-  On wide screens the photo spans the hero at its natural aspect (height
-  75cqw), so those rows sit at fixed positions in cqw: faces end at
-  80px + 18.4cqw, the seated row starts at 80px + 29.6cqw, and the seated
-  chins end at 80px + 42cqw. The heading block sits in the clear band
-  between the rows, and the actions dock sits below the seated row, so no
-  text covers a face. On narrow screens the photo is a band at the top and
-  the text follows it on the dark background.
+  The cabinet photo is 1280x960 (4:3) and shows as a translucent backdrop
+  behind the copy, as in the first version. It is 73px tall at the top for
+  the solid navbar. With two rows of people, the standing row's faces end at
+  47% of the photo and the seated row's heads start at 62%. On wide screens
+  the photo spans the hero at its natural aspect (height 75cqw), so the rows
+  sit at fixed positions in cqw: faces end at 73px + 18.4cqw, the seated row
+  starts at 73px + 29.6cqw, and the seated chins end at 73px + 42cqw. The
+  heading block sits in the clear band between the rows, and the actions dock
+  sits below the seated row, so no text covers a face. On narrow screens the
+  photo is a band below the navbar and the text follows it on the dark
+  background.
 */
 export function Hero() {
   return (
     <section
       id="top"
-      className="@container relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-bg"
+      className="@container relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-bg pt-[73px]"
     >
       {/* Narrow screens: photo band at the top, full height of the group. */}
       <div
         aria-hidden
-        className="relative h-[max(48svh,calc(42cqw_+_80px))] w-full shrink-0 overflow-hidden min-[1100px]:hidden"
+        className="relative h-[max(calc(48svh_-_73px),42cqw)] w-full shrink-0 overflow-hidden min-[1100px]:hidden"
       >
         <CabinetPhoto className="absolute inset-0 size-full object-cover object-[50%_40%]" />
         <div className="absolute inset-0 bg-[#1c1514]/50" />
@@ -52,18 +55,18 @@ export function Hero() {
 
       {/* Wide screens: full-bleed photo, anchored so the faces sit above the copy. */}
       <div aria-hidden className="absolute inset-0 hidden min-[1100px]:block">
-        <CabinetPhoto className="pointer-events-none absolute left-0 top-[calc(80px_-_16.875cqw)] h-auto w-full max-w-none select-none" />
+        <CabinetPhoto className="pointer-events-none absolute left-0 top-[calc(73px_-_16.875cqw)] h-auto w-full max-w-none select-none" />
         <div className="absolute inset-0 bg-[#1c1514]/55" />
         <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_45%,transparent_0%,rgb(11_7_7/0.55)_100%)]" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-bg/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 top-[calc(80px_+_38cqw)] bg-[linear-gradient(to_bottom,transparent_0%,var(--color-bg)_40%,var(--color-bg)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 top-[calc(73px_+_38cqw)] bg-[linear-gradient(to_bottom,transparent_0%,var(--color-bg)_40%,var(--color-bg)_100%)]" />
       </div>
 
       <div aria-hidden className="noise pointer-events-none absolute inset-0" />
 
       {/* Copy: flows under the photo band on narrow screens, sits in the clear
           band between the two rows of people on wide screens. */}
-      <Container className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-5 pt-6 text-center sm:px-8 min-[1100px]:absolute min-[1100px]:inset-x-0 min-[1100px]:top-[calc(80px_+_18.75cqw)] min-[1100px]:flex-none min-[1100px]:py-0">
+      <Container className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-5 pt-6 text-center sm:px-8 min-[1100px]:absolute min-[1100px]:inset-x-0 min-[1100px]:top-[calc(73px_+_18.75cqw)] min-[1100px]:flex-none min-[1100px]:py-0">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -111,18 +114,18 @@ export function Hero() {
             {hero.links[0].label}
             <ArrowDown className="size-4" />
           </a>
-          <a
-            href={hero.links[1].href}
+          <Link
+            to={hero.links[1].href}
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/[0.06] px-7 text-[13px] font-bold uppercase tracking-[0.08em] text-white backdrop-blur transition-colors hover:bg-white/[0.14] sm:w-auto min-[1100px]:h-[clamp(36px,2.55cqw,48px)] min-[1100px]:px-[clamp(18px,1.6cqw,30px)] min-[1100px]:text-[clamp(11.5px,0.9cqw,14px)]"
           >
             {hero.links[1].label}
             <ArrowUpRight className="size-4" />
-          </a>
+          </Link>
         </motion.div>
       </Container>
 
       {/* Wide screens: holds the dock below the seated row so it never covers a face. */}
-      <div aria-hidden className="hidden min-[1100px]:block min-[1100px]:h-[calc(80px_+_42cqw_+_8px)] min-[1100px]:shrink-0" />
+      <div aria-hidden className="hidden min-[1100px]:block min-[1100px]:h-[calc(73px_+_42cqw_+_8px)] min-[1100px]:shrink-0" />
 
       <div className="relative z-10 mt-auto w-full">
         <Container>
