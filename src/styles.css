@@ -455,8 +455,8 @@ button:disabled:active {
 }
 .shark-fallback {
   position: absolute;
-  left: 70.8%;
-  top: 44%;
+  left: 50%;
+  top: 50%;
   width: min(59vw, 900px);
   height: auto;
   translate: -50% -50%;
@@ -481,7 +481,7 @@ button:disabled:active {
   }
   .shark-fallback {
     left: 50%;
-    top: 40%;
+    top: 50%;
     width: 88vw;
     opacity: 0.6;
   }

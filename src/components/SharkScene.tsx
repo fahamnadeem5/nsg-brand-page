@@ -226,9 +226,9 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
       camera.position.z = THREE.MathUtils.clamp(desiredWidth / (2 * tanHalf * aspect), 9.5, 30)
       camera.lookAt(0, 0, 0)
 
-      // Sit to the right on wide screens, centred on phones.
-      baseX = aspect < 0.75 ? 0 : aspect < 1.15 ? 1 : 1.95
-      baseY = aspect < 0.75 ? 1.5 : aspect < 1.15 ? 0.55 : 0.35
+      // Centre the emblem in the view on every screen size.
+      baseX = 0
+      baseY = 0
     }
     resize()
 
