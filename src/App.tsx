@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { Container } from './components/Container'
+import { SharkBackground } from './components/SharkBackground'
 import { SharkCursor } from './components/SharkCursor'
 import { findEvent } from './events'
 import { Link, usePathname } from './lib/router'
@@ -26,7 +27,7 @@ function Home() {
 
 function NotFound() {
   return (
-    <main className="bg-bg pt-[73px]">
+    <main className="pt-[73px]">
       <Container className="flex min-h-[60svh] flex-col items-center justify-center py-20 text-center">
         <p className="text-[13px] font-medium text-accent">404</p>
         <h1 className="mt-3 text-[36px] font-bold tracking-[-0.03em] sm:text-[48px]">This page does not exist.</h1>
@@ -69,9 +70,12 @@ export function App() {
   return (
     <>
       <SharkCursor />
+      <SharkBackground />
       <Nav />
-      {page}
-      <Footer />
+      <div className="relative z-10">
+        {page}
+        <Footer />
+      </div>
     </>
   )
 }

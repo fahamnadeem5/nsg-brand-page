@@ -46,6 +46,7 @@ export function Hero() {
   return (
     <section
       id="top"
+      data-shark-cover
       className="@container relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-bg pt-[73px]"
     >
       {/* Narrow screens: photo band at the top, full height of the group. */}

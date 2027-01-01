@@ -7,7 +7,7 @@ import { Link } from '../lib/router'
 
 export function Events() {
   return (
-    <div className="bg-bg pt-[73px]">
+    <div className="pt-[73px]">
       <section className="border-b border-line py-16 sm:py-20">
         <Container>
           <Reveal>

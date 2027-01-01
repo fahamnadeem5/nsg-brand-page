@@ -49,6 +49,13 @@ export function Footer() {
             <Logo />
             <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-muted">{footer.blurb}</p>
             <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.24em] text-faint">{brand.tagline}</p>
+            <p className="mt-4 text-[11px] leading-relaxed text-faint">
+              3D shark: “Great White Shark” by{' '}
+              <a href="https://vinish.dev/free-3d-models/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-muted">
+                vinish.dev
+              </a>
+              , CC BY 4.0.
+            </p>
           </div>
           <nav aria-label="Footer" className="flex flex-col gap-2.5 sm:items-end">
             {footer.links.map((link) => (

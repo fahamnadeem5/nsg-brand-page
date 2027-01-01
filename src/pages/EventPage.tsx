@@ -14,7 +14,7 @@ export function EventPage({ event }: { event: EventItem }) {
   const others = events.filter((item) => item.slug !== event.slug)
 
   return (
-    <div className="bg-bg pt-[73px]">
+    <div className="pt-[73px]">
       <section className="border-b border-line py-14 sm:py-20">
         <Container>
           <Link
