@@ -25,8 +25,11 @@ export function EventPage({ event }: { event: EventItem }) {
             All events
           </Link>
           <Reveal className="mt-6">
-            <p className="mb-3 text-[13px] font-medium text-accent">NSG Events</p>
-            <h1 className="max-w-3xl text-balance text-[36px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[56px]">
+            <p className="mb-5 flex items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-accent">
+              <span aria-hidden className="h-px w-6 bg-accent" />
+              NSG Events
+            </p>
+            <h1 className="max-w-4xl text-balance font-display text-[clamp(44px,7vw,84px)] font-normal leading-[0.96] tracking-[-0.03em]">
               {event.name}
             </h1>
             <p className="mt-5 max-w-2xl text-pretty text-[17px] leading-relaxed text-muted sm:text-[19px]">{event.summary}</p>
@@ -43,7 +46,7 @@ export function EventPage({ event }: { event: EventItem }) {
             <div className="flex flex-col gap-7">
               {event.writeup.map((block, i) => (
                 <Reveal key={i} delay={i * 0.06}>
-                  <h2 className="text-[24px] font-semibold tracking-[-0.02em] sm:text-[28px]">{block.heading}</h2>
+                  <h2 className="font-display text-[28px] font-normal leading-[1.05] tracking-[-0.02em] sm:text-[34px]">{block.heading}</h2>
                   <p className="mt-3 max-w-2xl text-pretty text-[16px] leading-relaxed text-muted sm:text-[17px]">{block.body}</p>
                 </Reveal>
               ))}
@@ -57,7 +60,7 @@ export function EventPage({ event }: { event: EventItem }) {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-faint">Photo gallery</p>
-              <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]">{event.name} photos</h2>
+              <h2 className="mt-2 font-display text-[32px] font-normal leading-[1.05] tracking-[-0.02em] sm:text-[40px]">{event.name} photos</h2>
             </div>
             <p className="text-[13px] text-faint">Tap a photo to open it.</p>
           </div>

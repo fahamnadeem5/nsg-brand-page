@@ -14,6 +14,7 @@ export const instagram = {
   label: 'Instagram',
   // Replace with the final NSG Instagram link if it changes.
   href: 'https://www.instagram.com/nixorgov/',
+  handle: '@nixorgov',
 }
 
 export const nav = {
@@ -32,9 +33,13 @@ export const hero = {
   tagline: 'Here to Serve!',
   title: 'Nixor Student Government',
   description: 'The student body of Nixor College. One campus. One voice. One standard.',
-  // Team photo. It shows at full width and natural aspect ratio, below the navbar.
+  // Headline shown in the display serif. The three words are set in red,
+  // cream and red, like the Nixor home page headline.
+  headline: ['here', 'to', 'serve.'],
+  // Team photo. It sits in the right column of the hero, at full 4:3 frame.
   backdrop: '/team/cabinet-1.jpg',
   backdropAlt: 'The NSG cabinet on campus at Nixor College',
+  photoCaption: 'The NSG cabinet · Session 2026–2027',
   footnote: 'Sample brand page. Not an official Nixor College website.',
   links: [
     { label: 'Rent a Space', href: '#rentals', primary: true },
@@ -42,6 +47,16 @@ export const hero = {
   ],
   session: 'Session 2026 — 2027',
 }
+
+// The quick-link strip under the hero, in the same place as the quick links
+// on the Nixor College home page.
+export const quickLinks = [
+  { label: 'The Cabinet', href: '/#top', kind: 'photo', image: '/team/cabinet-1.jpg', alt: 'The NSG cabinet at Nixor College', position: '50% 38%' },
+  { label: 'The Wings', href: '/#wings', kind: 'photo', image: '/team/cabinet-2.jpg', alt: 'The NSG cabinet on the campus steps', position: '50% 30%' },
+  { label: 'The Identity', href: '/#identity', kind: 'logo' },
+  { label: 'Events', href: '/events', kind: 'word', word: 'Events' },
+  { label: 'NSG Rentals', href: '/#rentals', kind: 'word', word: 'Rentals' },
+] as const
 
 export const wings = {
   label: 'One body. Every wing.',
@@ -114,6 +129,11 @@ export const rentals = {
 
 export const footer = {
   blurb: 'A brand page for the Nixor Student Government. Not an official Nixor College website.',
+  // Campus addresses from the Nixor College contact details.
+  visit: [
+    { campus: 'Clifton campus', lines: ['ST 8E, Block 1, Clifton', 'Karachi, Pakistan'] },
+    { campus: 'Bahadurabad campus', lines: ['ST 01, Cutch Memon Housing Society', 'Karachi, Pakistan'] },
+  ],
   links: [
     { label: 'The identity', href: '/#identity' },
     { label: 'The wings', href: '/#wings' },

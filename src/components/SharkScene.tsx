@@ -1,18 +1,84 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
-// Interactive 3D great white shark. A transparent WebGL canvas behind the page.
-// On fine pointers the mouse steers the head; when the mouse stops, the shark
-// drifts back to a slow idle swim. Touch devices get a slow swim on their own.
-// "Great White Shark" by vinish.dev (CC BY 4.0) — see the footer credit.
+import { SHARK_OUTLINE } from './sharkOutline'
 
-const MODEL_URL = '/models/great-white-shark.glb'
-const SHARK_LENGTH = 6.4
-const BASE_YAW = -1.12
-const BASE_PITCH = 0.03
-const CAMERA_FOV = 34
+// 3D Nixor shark emblem. The silhouette is taken from the official Nixor
+// College shark mark, then built as three stacked extruded layers: a carbon
+// black body, a thin soft silver edge and a glossy deep crimson face. It sits
+// on a transparent WebGL canvas behind the page. On fine pointers the mouse
+// turns the emblem; when the mouse stops it settles back to a slow idle. The
+// tail bends through a small vertex wave so the mark keeps its own profile.
+
+const SHARK_WIDTH = 5.6
+const BASE_YAW = -0.34
+const BASE_PITCH = 0.04
+const CAMERA_FOV = 30
+const TAIL_AMPLITUDE = 0.4
+
+type Shade = {
+  scale: number
+  depth: number
+  bevel: number
+  z: number
+  color: number
+  metalness: number
+  roughness: number
+  clearcoat: number
+  env: number
+}
+
+// Back to front. Sizes step out a little so the layers read as an edge.
+const LAYERS: Shade[] = [
+  { scale: 1.045, depth: 0.16, bevel: 0.07, z: -0.085, color: 0x141012, metalness: 0.55, roughness: 0.42, clearcoat: 0.2, env: 0.7 },
+  { scale: 1.02, depth: 0.12, bevel: 0.065, z: -0.015, color: 0xa6a6a6, metalness: 0.95, roughness: 0.26, clearcoat: 0, env: 1.1 },
+  { scale: 1, depth: 0.11, bevel: 0.07, z: 0.035, color: 0xffffff, metalness: 0.38, roughness: 0.22, clearcoat: 1, env: 1.2 },
+]
+
+function buildGeometry(scale: number, depth: number, bevel: number) {
+  const shape = new THREE.Shape()
+  SHARK_OUTLINE.forEach(([x, y], i) => {
+    const px = x * SHARK_WIDTH * scale
+    const py = y * SHARK_WIDTH * scale
+    if (i === 0) shape.moveTo(px, py)
+    else shape.lineTo(px, py)
+  })
+  shape.closePath()
+
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth,
+    steps: 1,
+    bevelEnabled: true,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments: 4,
+    curveSegments: 1,
+  })
+  // Center the slab on z = 0.
+  geometry.translate(0, 0, -depth / 2)
+  return geometry
+}
+
+// Bend the tail in local z with a slow travelling wave. The phase follows the
+// unscaled x, so all three layers bend together.
+function addTailWave(material: THREE.MeshPhysicalMaterial, uTime: { value: number }, scale: number) {
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = uTime
+    shader.vertexShader =
+      'uniform float uTime;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        float sharkX = transformed.x / ${scale.toFixed(4)};
+        float sharkTail = 1.0 - smoothstep(-2.74, -0.28, sharkX);
+        float sharkWave = uTime * 1.45 + sharkX * 1.35;
+        transformed.z += sin(sharkWave) * sharkTail * sharkTail * ${TAIL_AMPLITUDE.toFixed(3)};
+        transformed.y += cos(sharkWave * 0.85) * sharkTail * sharkTail * ${(TAIL_AMPLITUDE * 0.22).toFixed(3)};`,
+      )
+  }
+  material.customProgramCacheKey = () => `nixor-shark-${scale}`
+}
 
 export default function SharkScene({ onReady }: { onReady: () => void }) {
   const hostRef = useRef<HTMLDivElement>(null)
@@ -35,101 +101,90 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
     renderer.setClearColor(0x000000, 0)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 0.88
+    renderer.toneMappingExposure = 1
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
     renderer.domElement.className = 'shark-canvas'
     host.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
-    scene.fog = new THREE.FogExp2(0x0b0707, 0.028)
-
     const camera = new THREE.PerspectiveCamera(CAMERA_FOV, 1, 0.1, 80)
-    camera.position.set(0, 0.6, 11)
+    camera.position.set(0, 0, 12)
     camera.lookAt(0, 0, 0)
 
-    // Soft studio reflections for wet skin.
+    // Soft studio reflections, so the lacquer face has a wet, lit surface.
     const pmrem = new THREE.PMREMGenerator(renderer)
     const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04)
     scene.environment = envTarget.texture
-    scene.environmentIntensity = 0.24
+    scene.environmentIntensity = 0.5
 
-    // Soft silver key and fill, silver back edge, deep crimson rim. Low key,
-    // so the shark sits in the dark scene and never glows.
-    const hemi = new THREE.HemisphereLight(0x8f99a3, 0x08080a, 0.38)
-    const key = new THREE.DirectionalLight(0xdfe5ea, 1.55)
-    key.position.set(4, 6, 6)
-    const fill = new THREE.DirectionalLight(0x7f8b94, 0.55)
-    fill.position.set(-6, 1, 5)
-    const backEdge = new THREE.DirectionalLight(0xa6a6a6, 1.7)
-    backEdge.position.set(-2, 5, -6)
-    const rim = new THREE.DirectionalLight(0x991f2b, 7.5)
-    rim.position.set(-5, -1, -6)
-    const lowCrimson = new THREE.DirectionalLight(0x991f2b, 2.2)
-    lowCrimson.position.set(2, -4, 5)
-    scene.add(hemi, key, fill, backEdge, rim, lowCrimson)
+    // Low-key light: silver key, crimson rim from behind, a small crimson
+    // bounce below. No bloom and no glow.
+    const hemi = new THREE.HemisphereLight(0x99a2ab, 0x100607, 0.5)
+    const key = new THREE.DirectionalLight(0xffffff, 2.2)
+    key.position.set(3, 5, 7)
+    const fill = new THREE.DirectionalLight(0x8f99a3, 0.6)
+    fill.position.set(-6, 0, 6)
+    const silverEdge = new THREE.DirectionalLight(0xa6a6a6, 2.4)
+    silverEdge.position.set(-5, 4, -5)
+    const crimsonRim = new THREE.DirectionalLight(0xc21d24, 7)
+    crimsonRim.position.set(-4, -2, -5)
+    const crimsonLow = new THREE.DirectionalLight(0x991f2b, 3)
+    crimsonLow.position.set(2, -5, 4)
+    scene.add(hemi, key, fill, silverEdge, crimsonRim, crimsonLow)
 
-    // Pivot holds the model so we can move and rotate it without touching the
-    // animation clip targets inside the model.
+    // Pivot holds the emblem so we can move and turn it as one group.
     const pivot = new THREE.Group()
     pivot.rotation.order = 'YXZ'
     scene.add(pivot)
 
-    let mixer: THREE.AnimationMixer | null = null
-    let swimAction: THREE.AnimationAction | null = null
-    let idleAction: THREE.AnimationAction | null = null
-    let modelRoot: THREE.Object3D | null = null
+    const uTime = { value: 0 }
+    const geometries: THREE.BufferGeometry[] = []
+    const materials: THREE.MeshPhysicalMaterial[] = []
+    const emblem = new THREE.Group()
 
-    const loader = new GLTFLoader()
-    loader.load(
-      MODEL_URL,
-      (gltf) => {
-        if (disposed) return
-        const shark = gltf.scene
-        modelRoot = shark
-
-        const box = new THREE.Box3().setFromObject(shark)
-        const size = box.getSize(new THREE.Vector3())
-        const center = box.getCenter(new THREE.Vector3())
-        shark.position.sub(center)
-        pivot.add(shark)
-        pivot.scale.setScalar(SHARK_LENGTH / Math.max(size.z, 0.001))
-
-        shark.traverse((child) => {
-          const mesh = child as THREE.Mesh
-          if (!mesh.isMesh) return
-          mesh.frustumCulled = false
-          const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
-          for (const material of materials) {
-            const standard = material as THREE.MeshStandardMaterial
-            if (standard.isMeshStandardMaterial) {
-              standard.envMapIntensity = 0.8
-              standard.color.multiplyScalar(0.68)
-              standard.needsUpdate = true
-            }
-          }
-        })
-
-        mixer = new THREE.AnimationMixer(shark)
-        const swimClip = gltf.animations.find((clip) => clip.name === 'Swim')
-        const idleClip = gltf.animations.find((clip) => clip.name === 'Idle')
-        if (swimClip) {
-          swimAction = mixer.clipAction(swimClip)
-          swimAction.timeScale = 0.55
-          swimAction.play()
+    for (const layer of LAYERS) {
+      const geometry = buildGeometry(layer.scale, layer.depth, layer.bevel)
+      const isFace = layer.scale === 1
+      if (isFace) {
+        // Face gradient: deep crimson at the belly, brighter red along the
+        // back and fins, so the mark reads as a lit solid and not a flat fill.
+        const position = geometry.getAttribute('position')
+        const colors = new Float32Array(position.count * 3)
+        const belly = new THREE.Color(0x6f0a12)
+        const mid = new THREE.Color(0x9a1822)
+        const back = new THREE.Color(0xd22a33)
+        const shade = new THREE.Color()
+        for (let i = 0; i < position.count; i++) {
+          const t = THREE.MathUtils.clamp((position.getY(i) + 1.15) / 2.25, 0, 1)
+          if (t < 0.5) shade.copy(belly).lerp(mid, t / 0.5)
+          else shade.copy(mid).lerp(back, (t - 0.5) / 0.5)
+          colors[i * 3] = shade.r
+          colors[i * 3 + 1] = shade.g
+          colors[i * 3 + 2] = shade.b
         }
-        if (idleClip) {
-          idleAction = mixer.clipAction(idleClip)
-          idleAction.timeScale = 0.4
-          idleAction.play()
-        }
-
-        readyRef.current()
-      },
-      undefined,
-      () => {
-        // Keep the static fallback if the model cannot load.
-      },
-    )
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+      }
+      const material = new THREE.MeshPhysicalMaterial({
+        color: layer.color,
+        vertexColors: isFace,
+        metalness: layer.metalness,
+        roughness: layer.roughness,
+        clearcoat: layer.clearcoat,
+        clearcoatRoughness: 0.16,
+        envMapIntensity: layer.env,
+        sheen: 0.25,
+        sheenColor: new THREE.Color(0xff8a80),
+        sheenRoughness: 0.5,
+      })
+      addTailWave(material, uTime, layer.scale)
+      const mesh = new THREE.Mesh(geometry, material)
+      mesh.position.z = layer.z
+      mesh.frustumCulled = false
+      emblem.add(mesh)
+      geometries.push(geometry)
+      materials.push(material)
+    }
+    pivot.add(emblem)
 
     // Mouse target: -1..1 on each axis.
     const pointer = { x: 0, y: 0, lastMove: -Infinity }
@@ -154,6 +209,9 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
     document.documentElement.addEventListener('pointerleave', onPointerLeave)
     finePointer.addEventListener('change', onMediaChange)
 
+    let baseX = 1.9
+    let baseY = 0.35
+
     function resize() {
       const width = host!.clientWidth || window.innerWidth
       const height = host!.clientHeight || window.innerHeight
@@ -162,24 +220,22 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
       camera.aspect = aspect
       camera.updateProjectionMatrix()
 
-      // Fit the shark in the frame on wide screens, and keep it whole on tall ones.
-      const desiredWidth = aspect < 0.75 ? 5.8 : aspect < 1.2 ? 7.6 : 10.6
-      const distance = desiredWidth / (2 * Math.tan((CAMERA_FOV * Math.PI) / 360) * aspect)
-      camera.position.z = THREE.MathUtils.clamp(distance, 9.2, 28)
+      // Fit the emblem in view on wide screens; keep it whole on tall ones.
+      const desiredWidth = aspect < 0.75 ? 8.2 : aspect < 1.15 ? 8.6 : 10.6
+      const tanHalf = Math.tan((CAMERA_FOV * Math.PI) / 360)
+      camera.position.z = THREE.MathUtils.clamp(desiredWidth / (2 * tanHalf * aspect), 9.5, 30)
       camera.lookAt(0, 0, 0)
-      baseX = aspect < 0.75 ? 0.1 : aspect < 1.2 ? 0.6 : 1.25
-      baseY = aspect < 0.75 ? 0.35 : 0.18
-    }
 
-    let baseX = 1.25
-    let baseY = 0.18
+      // Sit to the right on wide screens, centred on phones.
+      baseX = aspect < 0.75 ? 0 : aspect < 1.15 ? 1 : 1.95
+      baseY = aspect < 0.75 ? 1.5 : aspect < 1.15 ? 0.55 : 0.35
+    }
     resize()
 
     const resizeObserver = new ResizeObserver(resize)
     resizeObserver.observe(host)
 
-    // Pause while a full-screen cover (the opaque hero photo) hides the layer
-    // or while the browser tab is in the background.
+    // Pause while a full-screen cover hides the layer or the tab is hidden.
     let covered = false
     let pageVisible = !document.hidden
     let onScreen = true
@@ -215,7 +271,6 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
 
     const clock = new THREE.Clock()
     const state = { yaw: 0, pitch: 0, activity: 0 }
-
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     const frame = () => {
@@ -226,20 +281,21 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
       const dt = Math.min(clock.getDelta(), 0.05)
       const t = clock.elapsedTime
       const now = performance.now()
+      uTime.value = t
 
-      // Activity fades out after the mouse stops, so the shark returns to idle.
+      // Activity fades out after the mouse stops, so the emblem settles.
       const moving = finePointer.matches && now - pointer.lastMove < 2600 ? 1 : 0
       state.activity += (moving - state.activity) * (1 - Math.exp(-dt * 1.5))
 
       let targetYaw: number
       let targetPitch: number
       if (touchMode || !finePointer.matches) {
-        // Touch and coarse pointers: slow autonomous swim.
-        targetYaw = Math.sin(t * 0.22) * 0.3 + Math.sin(t * 0.11) * 0.08
-        targetPitch = Math.sin(t * 0.17) * 0.06
+        // Touch and coarse pointers: slow turn on its own.
+        targetYaw = Math.sin(t * 0.24) * 0.22
+        targetPitch = Math.sin(t * 0.18) * 0.05
       } else {
-        targetYaw = pointer.x * 0.5 * state.activity + Math.sin(t * 0.25) * 0.075
-        targetPitch = pointer.y * 0.16 * state.activity + Math.sin(t * 0.19) * 0.022
+        targetYaw = pointer.x * 0.46 * state.activity + Math.sin(t * 0.3) * 0.055 * (1 - state.activity)
+        targetPitch = pointer.y * 0.2 * state.activity + Math.sin(t * 0.22) * 0.025 * (1 - state.activity)
       }
 
       const follow = 1 - Math.exp(-dt * 3.0)
@@ -248,16 +304,9 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
 
       pivot.rotation.y = BASE_YAW + state.yaw
       pivot.rotation.x = BASE_PITCH + state.pitch
-      pivot.rotation.z = Math.sin(t * 0.23) * 0.035
-      pivot.position.x = baseX + Math.sin(t * 0.21) * 0.2
-      pivot.position.y = baseY + Math.sin(t * 0.33) * 0.085
-
-      if (mixer) {
-        // More Swim while the mouse steers, more Idle when it rests.
-        if (swimAction) swimAction.setEffectiveWeight(0.35 + state.activity * 0.5)
-        if (idleAction) idleAction.setEffectiveWeight(0.65 - state.activity * 0.5)
-        mixer.update(dt)
-      }
+      pivot.rotation.z = Math.sin(t * 0.2) * 0.02
+      pivot.position.x = baseX + Math.sin(t * 0.23) * 0.12
+      pivot.position.y = baseY + Math.sin(t * 0.31) * 0.07
 
       renderer.render(scene, camera)
     }
@@ -276,6 +325,10 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
 
     const onReducedChange = () => syncLoop()
     prefersReduced.addEventListener('change', onReducedChange)
+
+    // Draw one still frame now, so the static image can fade out.
+    renderer.render(scene, camera)
+    readyRef.current()
     syncLoop()
 
     return () => {
@@ -290,26 +343,10 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
       resizeObserver.disconnect()
       coverObserver.disconnect()
       visibilityObserver.disconnect()
-      renderer.setAnimationLoop(null)
+      for (const geometry of geometries) geometry.dispose()
+      for (const material of materials) material.dispose()
       envTarget.texture.dispose()
       pmrem.dispose()
-      if (modelRoot) {
-        modelRoot.traverse((child) => {
-          const mesh = child as THREE.Mesh
-          if (!mesh.isMesh) return
-          mesh.geometry?.dispose()
-          const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
-          for (const material of materials) {
-            const standard = material as THREE.MeshStandardMaterial
-            for (const value of Object.values(standard)) {
-              if (value && typeof value === 'object' && 'isTexture' in value) {
-                ;(value as THREE.Texture).dispose()
-              }
-            }
-            standard.dispose()
-          }
-        })
-      }
       renderer.dispose()
       renderer.domElement.remove()
     }

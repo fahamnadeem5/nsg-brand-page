@@ -2,10 +2,10 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 
 // Fixed background layer. The 3D scene loads only when it can run (WebGL and
 // motion allowed). Reduced motion or a missing WebGL context shows a static
-// image of the same shark. It never takes pointer events.
+// image of the same Nixor shark emblem. It never takes pointer events.
 
 const SharkScene = lazy(() => import('./SharkScene'))
-const FALLBACK_SRC = '/models/great-white-shark-fallback.webp'
+const FALLBACK_SRC = '/models/nixor-shark-fallback.webp'
 
 function supportsWebGL() {
   try {

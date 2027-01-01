@@ -11,8 +11,11 @@ export function Events() {
       <section className="border-b border-line py-16 sm:py-20">
         <Container>
           <Reveal>
-            <p className="mb-3 text-[13px] font-medium text-accent">NSG Events</p>
-            <h1 className="max-w-2xl text-balance text-[36px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[52px]">
+            <p className="mb-5 flex items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-accent">
+              <span aria-hidden className="h-px w-6 bg-accent" />
+              NSG Events
+            </p>
+            <h1 className="max-w-3xl text-balance font-display text-[clamp(42px,6.4vw,76px)] font-normal leading-[0.98] tracking-[-0.03em]">
               Four events. One standard.
             </h1>
             <p className="mt-4 max-w-xl text-pretty text-[16px] leading-relaxed text-muted sm:text-[17px]">
@@ -30,7 +33,7 @@ export function Events() {
                 <Reveal delay={i * 0.06} className="h-full">
                   <Link
                     to={`/events/${event.slug}`}
-                    className="depth group relative flex h-full flex-col overflow-hidden rounded-card bg-surface p-7 shadow-glow transition-colors hover:bg-surface-2"
+                    className="depth group relative flex h-full flex-col overflow-hidden rounded-[12px] bg-surface p-7 shadow-glow transition-colors hover:bg-surface-2"
                   >
                     <span className="text-[12px] font-medium uppercase tracking-[0.2em] text-accent">
                       Event {String(i + 1).padStart(2, '0')}
@@ -41,10 +44,6 @@ export function Events() {
                       View event
                       <ArrowUpRight className="arrow arrow-up-right size-4" />
                     </span>
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute -right-10 -bottom-12 size-40 rounded-full bg-[radial-gradient(closest-side,rgb(226_55_47/0.28),transparent)] blur-2xl"
-                    />
                   </Link>
                 </Reveal>
               </li>

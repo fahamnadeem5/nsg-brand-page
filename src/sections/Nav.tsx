@@ -30,7 +30,7 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
       <Container className="relative flex h-[72px] items-center justify-between gap-4">
         <Logo />
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-stretch gap-1 lg:flex">
           {nav.links.map((link) => (
             <NavLink key={link.label} label={link.label} href={link.href} />
           ))}
@@ -47,7 +47,7 @@ export function Nav() {
           </a>
           <a
             href={useSectionHref(nav.cta.href)}
-            className="hidden h-10 items-center rounded-full bg-accent px-5 text-[12px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_10px_24px_-12px_rgb(226_55_47/0.9)] transition-colors hover:bg-[#f0453d] sm:inline-flex"
+            className="hidden h-10 items-center rounded-[10px] bg-accent px-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#f0453d] sm:inline-flex"
           >
             {nav.cta.label}
           </a>
@@ -73,8 +73,8 @@ export function Nav() {
             transition={{ duration: 0.25 }}
             className="border-t border-line bg-bg lg:hidden"
           >
-            <Container className="py-3">
-              <ul className="flex flex-col">
+            <Container className="py-4">
+              <ul className="grid grid-cols-2 gap-x-4">
                 {nav.links.map((link) => (
                   <MobileLink key={link.label} label={link.label} href={link.href} onNavigate={() => setOpen(false)} />
                 ))}
@@ -84,12 +84,12 @@ export function Nav() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="mt-1 flex h-12 items-center gap-2.5 border-t border-line px-3 text-[16px] text-fg transition-colors hover:bg-white/[0.06]"
+                className="mt-3 flex h-12 items-center gap-2.5 border-t border-line px-1 pt-1 text-[15px] text-fg transition-colors hover:text-white"
               >
                 <InstagramIcon className="size-5" />
-                {instagram.label}
+                {instagram.handle}
               </a>
-              <p className="mt-1 border-t border-line px-3 pt-3 pb-1 text-[12px] uppercase tracking-[0.18em] text-faint">
+              <p className="mt-2 border-t border-line px-1 pt-3 text-[11px] font-medium uppercase tracking-[0.18em] text-faint">
                 Session {nav.session}
               </p>
             </Container>
@@ -103,20 +103,29 @@ export function Nav() {
 function NavLink({ label, href }: { label: string; href: string }) {
   const to = useSectionHref(href)
   const className =
-    'inline-flex h-9 items-center rounded-full px-3.5 text-[14px] font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white'
+    'group relative inline-flex h-[72px] items-center px-3 text-[12px] font-bold uppercase tracking-[0.12em] text-white/80 transition-colors hover:text-white'
+  const inner = (
+    <>
+      {label}
+      <span
+        aria-hidden
+        className="absolute inset-x-3 bottom-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+      />
+    </>
+  )
   if (to.startsWith('/')) {
     return (
-      <li>
+      <li className="flex">
         <Link to={to} className={className}>
-          {label}
+          {inner}
         </Link>
       </li>
     )
   }
   return (
-    <li>
+    <li className="flex">
       <a href={to} className={className}>
-        {label}
+        {inner}
       </a>
     </li>
   )
@@ -124,7 +133,8 @@ function NavLink({ label, href }: { label: string; href: string }) {
 
 function MobileLink({ label, href, onNavigate }: { label: string; href: string; onNavigate: () => void }) {
   const to = useSectionHref(href)
-  const className = 'flex h-12 items-center rounded-control px-3 text-[16px] text-fg transition-colors hover:bg-white/[0.06]'
+  const className =
+    'flex h-12 items-center border-b border-line text-[14px] font-bold uppercase tracking-[0.1em] text-fg transition-colors hover:text-white'
   if (to.startsWith('/')) {
     return (
       <li>
