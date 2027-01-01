@@ -30,9 +30,9 @@ function Home() {
 function NotFound() {
   return (
     <main className="pt-[73px]">
-      <Container className="flex min-h-[60svh] flex-col items-center justify-center py-20 text-center">
+      <Container className="flex min-h-[60svh] flex-col items-center justify-center py-16 text-center sm:py-24">
         <p className="text-[11.5px] font-bold uppercase tracking-[0.2em] text-muted">404</p>
-        <h1 className="mt-4 font-display text-[44px] leading-none tracking-[-0.03em] sm:text-[64px]">This page does not exist.</h1>
+        <h1 className="mt-4 font-display text-[clamp(40px,6vw,64px)] leading-[1.0] tracking-[-0.03em]">This page does not exist.</h1>
         <p className="mt-4 text-[16px] text-muted">Check the link, or go back to the home page.</p>
         <Link
           to="/"

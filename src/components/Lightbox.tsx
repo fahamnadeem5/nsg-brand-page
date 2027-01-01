@@ -70,7 +70,7 @@ export function Lightbox({
           alt={image.alt}
           onLoad={() => setLoaded(true)}
           onClick={onClose}
-          className="max-h-full max-w-full cursor-zoom-out rounded-[14px] object-contain"
+          className="max-h-full max-w-full cursor-zoom-out rounded-[8px] object-contain"
         />
 
         <button

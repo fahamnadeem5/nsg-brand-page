@@ -47,7 +47,7 @@ export function Nav() {
           </a>
           <a
             href={useSectionHref(nav.cta.href)}
-            className="hidden h-10 items-center rounded-[8px] bg-accent px-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#a62335] sm:inline-flex"
+            className="hidden h-10 items-center rounded-[8px] bg-accent px-6 text-[11.5px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#a62335] sm:inline-flex"
           >
             {nav.cta.label}
           </a>

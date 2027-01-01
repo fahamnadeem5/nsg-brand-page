@@ -1,12 +1,18 @@
-import { motion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-// Fade-and-rise on scroll. Wrap any block; stagger siblings with `delay`.
+gsap.registerPlugin(ScrollTrigger)
+
+const EASE = 'power3.out'
+
+// Subtle fade-and-rise on scroll, driven by GSAP ScrollTrigger. Wrap any
+// block; stagger siblings with `delay`. Reduced motion shows the block at once.
 export function Reveal({
   children,
   delay = 0,
   className,
-  y = 18,
+  y = 24,
   once = true,
 }: {
   children: ReactNode
@@ -15,15 +21,38 @@ export function Reveal({
   y?: number
   once?: boolean
 }) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          delay,
+          ease: EASE,
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once,
+          },
+        },
+      )
+    }, el)
+
+    return () => ctx.revert()
+  }, [delay, y, once])
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   )
 }

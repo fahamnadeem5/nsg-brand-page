@@ -27,10 +27,12 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className="mt-4 text-balance font-display text-[clamp(38px,5.8vw,68px)] font-normal leading-[0.98] tracking-[-0.03em] text-fg">
+      <h2 className="mt-4 text-balance font-display text-[clamp(36px,5.2vw,64px)] font-normal leading-[1.0] tracking-[-0.03em] text-fg">
         {title}
       </h2>
-      {description && <p className="mt-4 max-w-xl text-pretty text-[16px] leading-relaxed text-muted sm:text-[17px]">{description}</p>}
+      {description && (
+        <p className="mt-4 max-w-xl text-pretty text-[17px] leading-[1.7] text-muted sm:text-[18px]">{description}</p>
+      )}
     </Reveal>
   )
 }
