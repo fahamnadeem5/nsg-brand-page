@@ -11,8 +11,8 @@ export function Events() {
       <section className="border-b border-line py-16 sm:py-20">
         <Container>
           <Reveal>
-            <p className="mb-5 flex items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-accent">
-              <span aria-hidden className="h-px w-6 bg-accent" />
+            <p className="mb-5 flex items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-muted">
+              <span aria-hidden className="h-px w-6 bg-accent-2" />
               NSG Events
             </p>
             <h1 className="max-w-3xl text-balance font-display text-[clamp(42px,6.4vw,76px)] font-normal leading-[0.98] tracking-[-0.03em]">
@@ -33,9 +33,9 @@ export function Events() {
                 <Reveal delay={i * 0.06} className="h-full">
                   <Link
                     to={`/events/${event.slug}`}
-                    className="depth group relative flex h-full flex-col overflow-hidden rounded-[12px] bg-surface p-7 shadow-glow transition-colors hover:bg-surface-2"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-[8px] border border-line bg-surface p-7 transition-colors hover:border-line-strong hover:bg-surface-2"
                   >
-                    <span className="text-[12px] font-medium uppercase tracking-[0.2em] text-accent">
+                    <span className="text-[12px] font-medium uppercase tracking-[0.2em] text-muted">
                       Event {String(i + 1).padStart(2, '0')}
                     </span>
                     <h2 className="mt-4 text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]">{event.name}</h2>

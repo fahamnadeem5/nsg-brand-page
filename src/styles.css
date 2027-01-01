@@ -33,18 +33,21 @@
   /* Display serif, in the same spirit as the Nixor College wordmark. */
   --font-display: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', serif;
 
-  --color-bg: #0b0707;
-  --color-surface: #130c0c;
-  --color-surface-2: #1b1111;
-  --color-raised: #241515;
-  --color-line: rgb(255 228 224 / 0.08);
-  --color-line-strong: rgb(255 228 224 / 0.14);
-  --color-fg: #f5ecea;
-  --color-muted: #b39c99;
-  --color-faint: #7d6866;
-  --color-accent: #e2372f;
-  --color-accent-2: #ff6b5e;
-  --color-accent-3: #ffb547;
+  /* NSG palette: obsidian, deep crimson, soft silver and warm off-white. */
+  --color-bg: #100e0f;
+  --color-surface: #171415;
+  --color-surface-2: #1e1a1b;
+  --color-raised: #262122;
+  --color-line: rgb(240 236 232 / 0.1);
+  --color-line-strong: rgb(240 236 232 / 0.17);
+  --color-fg: #f0ece8;
+  --color-muted: #a6a6a6;
+  --color-faint: #858081;
+  /* Deep crimson for fills, rules and marks. */
+  --color-accent: #941b2b;
+  /* A lifted crimson for small text and large display words, so contrast holds. */
+  --color-accent-2: #d65a66;
+  --color-accent-3: #a6a6a6;
   /* The red of the official Nixor College shark mark, lifted for dark surfaces. */
   --color-nixor: #c21d24;
 
@@ -54,7 +57,7 @@
   --radius-card-sm: 18px;
   --radius-window: 20px;
 
-  --shadow-glow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 24px 48px -28px rgb(0 0 0 / 0.55);
 
   --animate-aurora-a: aurora-a 18s ease-in-out infinite alternate;
   --animate-aurora-b: aurora-b 22s ease-in-out infinite alternate;
@@ -132,7 +135,7 @@
     overflow-x: clip;
   }
   ::selection {
-    background: rgb(226 55 47 / 0.4);
+    background: rgb(148 27 43 / 0.5);
     color: #fff;
   }
   button,
@@ -440,6 +443,13 @@ button:disabled:active {
     radial-gradient(58% 55% at 68% 42%, rgb(153 31 43 / 0.16) 0%, transparent 70%),
     radial-gradient(75% 65% at 30% 72%, rgb(27 27 29 / 0.75) 0%, transparent 78%),
     linear-gradient(to bottom, rgb(11 7 7 / 0.35) 0%, rgb(11 7 7 / 0.5) 100%);
+}
+/* Flat obsidian scrim between the background and the page text. It keeps
+   type contrast strong over the emblem without changing the shark itself. */
+.shark-veil {
+  position: absolute;
+  inset: 0;
+  background: rgb(16 14 15 / 0.52);
 }
 .shark-canvas-host,
 .shark-canvas {

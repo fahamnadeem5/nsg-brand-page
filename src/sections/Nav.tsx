@@ -30,7 +30,7 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
       <Container className="relative flex h-[72px] items-center justify-between gap-4">
         <Logo />
-        <ul className="hidden items-stretch gap-1 lg:flex">
+        <ul className="hidden items-stretch gap-2 lg:flex">
           {nav.links.map((link) => (
             <NavLink key={link.label} label={link.label} href={link.href} />
           ))}
@@ -41,13 +41,13 @@ export function Nav() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${instagram.label} (opens in a new tab)`}
-            className="grid size-10 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white"
+            className="grid size-10 place-items-center rounded-full text-fg/70 transition-colors hover:bg-white/[0.06] hover:text-fg"
           >
             <InstagramIcon className="size-5" />
           </a>
           <a
             href={useSectionHref(nav.cta.href)}
-            className="hidden h-10 items-center rounded-[10px] bg-accent px-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#f0453d] sm:inline-flex"
+            className="hidden h-10 items-center rounded-[8px] bg-accent px-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#a62335] sm:inline-flex"
           >
             {nav.cta.label}
           </a>
@@ -103,13 +103,13 @@ export function Nav() {
 function NavLink({ label, href }: { label: string; href: string }) {
   const to = useSectionHref(href)
   const className =
-    'group relative inline-flex h-[72px] items-center px-3 text-[12px] font-bold uppercase tracking-[0.12em] text-white/80 transition-colors hover:text-white'
+    'group relative inline-flex h-[72px] items-center px-4 text-[12px] font-bold uppercase tracking-[0.12em] text-fg/75 transition-colors hover:text-fg'
   const inner = (
     <>
       {label}
       <span
         aria-hidden
-        className="absolute inset-x-3 bottom-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+        className="absolute inset-x-4 bottom-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
       />
     </>
   )

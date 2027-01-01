@@ -31,12 +31,12 @@ function NotFound() {
   return (
     <main className="pt-[73px]">
       <Container className="flex min-h-[60svh] flex-col items-center justify-center py-20 text-center">
-        <p className="text-[11.5px] font-bold uppercase tracking-[0.2em] text-accent">404</p>
+        <p className="text-[11.5px] font-bold uppercase tracking-[0.2em] text-muted">404</p>
         <h1 className="mt-4 font-display text-[44px] leading-none tracking-[-0.03em] sm:text-[64px]">This page does not exist.</h1>
         <p className="mt-4 text-[16px] text-muted">Check the link, or go back to the home page.</p>
         <Link
           to="/"
-          className="mt-8 inline-flex h-12 items-center rounded-full bg-accent px-6 text-[12.5px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#f0453d]"
+          className="mt-8 inline-flex h-12 items-center rounded-[10px] bg-accent px-6 text-[12.5px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#a62335]"
         >
           Go to home
         </Link>

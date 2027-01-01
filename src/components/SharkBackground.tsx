@@ -50,6 +50,7 @@ export function SharkBackground() {
           <SharkScene onReady={() => setReady(true)} />
         </Suspense>
       )}
+      <div className="shark-veil" />
     </div>
   )
 }

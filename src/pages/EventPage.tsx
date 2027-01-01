@@ -25,8 +25,8 @@ export function EventPage({ event }: { event: EventItem }) {
             All events
           </Link>
           <Reveal className="mt-6">
-            <p className="mb-5 flex items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-accent">
-              <span aria-hidden className="h-px w-6 bg-accent" />
+            <p className="mb-5 flex items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-muted">
+              <span aria-hidden className="h-px w-6 bg-accent-2" />
               NSG Events
             </p>
             <h1 className="max-w-4xl text-balance font-display text-[clamp(44px,7vw,84px)] font-normal leading-[0.96] tracking-[-0.03em]">
@@ -73,7 +73,7 @@ export function EventPage({ event }: { event: EventItem }) {
                     type="button"
                     onClick={() => setOpenIndex(i)}
                     aria-label={`Open photo ${i + 1}: ${image.alt}`}
-                    className="depth group relative block w-full overflow-hidden rounded-card-sm bg-surface text-left shadow-glow transition-colors hover:bg-surface-2"
+                    className="group relative block w-full overflow-hidden rounded-[8px] border border-line bg-surface text-left transition-colors hover:border-line-strong hover:bg-surface-2"
                   >
                     <img src={image.src} alt={image.alt} loading="lazy" className="block aspect-[4/3] w-full object-cover" />
                     <span className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-black/60 text-white opacity-90 transition-opacity group-hover:opacity-100">
@@ -96,7 +96,7 @@ export function EventPage({ event }: { event: EventItem }) {
               <li key={item.slug}>
                 <Link
                   to={`/events/${item.slug}`}
-                  className="inline-flex h-11 items-center rounded-full border border-line-strong bg-white/[0.04] px-5 text-[14px] font-medium text-fg transition-colors hover:bg-white/[0.1]"
+                  className="inline-flex h-11 items-center rounded-[8px] border border-line-strong bg-transparent px-5 text-[14px] font-medium text-fg transition-colors hover:bg-white/[0.06]"
                 >
                   {item.name}
                 </Link>

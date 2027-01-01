@@ -19,11 +19,11 @@ export function SectionHeading({
       {eyebrow && (
         <p
           className={cx(
-            'flex items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-accent',
+            'flex items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-muted',
             align === 'center' && 'justify-center',
           )}
         >
-          <span aria-hidden className="h-px w-6 bg-accent" />
+          <span aria-hidden className="h-px w-6 bg-accent-2" />
           {eyebrow}
         </p>
       )}

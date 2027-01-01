@@ -25,11 +25,11 @@ function TileBody({ item }: { item: (typeof quickLinks)[number] }) {
     )
   }
   return (
-    <span className="relative flex size-full flex-col justify-between overflow-hidden bg-[linear-gradient(135deg,#2c0b0e_0%,#150b0b_58%,#1b1111_100%)] p-3">
-      <span aria-hidden className="h-[4px] w-6 bg-accent" />
+    <span className="relative flex size-full flex-col justify-between overflow-hidden bg-surface p-3">
+      <span aria-hidden className="h-px w-6 bg-accent-2" />
       <span className="font-display text-[clamp(24px,3.4vw,34px)] leading-none tracking-[-0.02em] text-fg">
         {item.word}
-        <span className="text-accent">.</span>
+        <span className="text-accent-2">.</span>
       </span>
     </span>
   )
@@ -37,7 +37,7 @@ function TileBody({ item }: { item: (typeof quickLinks)[number] }) {
 
 export function QuickLinks() {
   return (
-    <section aria-label="Quick links" className="border-t border-line py-8 sm:py-10">
+    <section aria-label="Quick links" className="border-t border-line py-10 sm:py-12">
       <Container>
         <Reveal>
           <ul className="no-scrollbar -mx-5 flex snap-x gap-4 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-5 sm:overflow-visible sm:px-0">
