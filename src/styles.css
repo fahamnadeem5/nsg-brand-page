@@ -209,3 +209,56 @@
 .section-mask {
   mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
 }
+
+/*
+  Shark-fin cursor. The component adds .nsg-cursor to <html> only on devices
+  with a fine pointer, so touch devices keep their normal behaviour.
+*/
+.shark-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.15s ease;
+}
+.shark-cursor.is-visible {
+  opacity: 1;
+}
+.shark-cursor svg {
+  display: block;
+  margin: -3px 0 0 -14px;
+  overflow: visible;
+  transform-origin: 14px 3px;
+  transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
+}
+.shark-cursor-fin {
+  fill: #991f2b;
+  stroke: #a6a6a6;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transition:
+    fill 0.18s ease,
+    stroke 0.18s ease;
+}
+.shark-cursor.is-hover svg {
+  transform: translateY(-1px) rotate(-5deg) scale(1.1);
+}
+.shark-cursor.is-hover .shark-cursor-fin {
+  fill: #a6a6a6;
+  stroke: #1b1b1d;
+}
+.shark-cursor.is-down svg {
+  transform: scale(0.92);
+  transition-duration: 0.08s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.nsg-cursor,
+  html.nsg-cursor * {
+    cursor: none !important;
+  }
+}

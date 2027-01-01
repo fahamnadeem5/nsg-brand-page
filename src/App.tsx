@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { Container } from './components/Container'
+import { SharkCursor } from './components/SharkCursor'
 import { findEvent } from './events'
 import { Link, usePathname } from './lib/router'
 import { EventPage } from './pages/EventPage'
@@ -67,6 +68,7 @@ export function App() {
 
   return (
     <>
+      <SharkCursor />
       <Nav />
       {page}
       <Footer />
