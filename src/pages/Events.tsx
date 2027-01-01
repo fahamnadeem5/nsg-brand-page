@@ -39,7 +39,7 @@ export function Events() {
                     <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted">{event.blurb}</p>
                     <span className="mt-auto inline-flex items-center gap-2 pt-7 text-[14px] font-medium text-fg">
                       View event
-                      <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="arrow arrow-up-right size-4" />
                     </span>
                     <span
                       aria-hidden

@@ -139,8 +139,8 @@
     color: inherit;
   }
   :focus-visible {
-    outline: 2px solid rgb(226 55 47 / 0.75);
-    outline-offset: 2px;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: var(--focus-offset);
   }
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -257,6 +257,111 @@
     opacity: 1;
     transform: none;
     filter: none;
+  }
+}
+
+/*
+  Micro-interactions. One set of timing values for buttons, links and cards.
+  Hover colour and arrow moves use --motion-fast; press and release use the
+  same curve. Hover effects run only on devices with a fine pointer.
+*/
+:root {
+  --motion-fast: 150ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-arrow: 2px;
+  --motion-press: 0.97;
+  --focus-ring: #ffb4ad;
+  --focus-offset: 3px;
+}
+
+a,
+button,
+[role='button'] {
+  transition-property: transform, color, background-color, border-color, opacity, box-shadow;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-ease);
+}
+a:active,
+button:active,
+[role='button']:active {
+  transform: scale(var(--motion-press));
+  transition-duration: 0ms;
+}
+button:disabled:active {
+  transform: none;
+}
+
+.arrow {
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.micro-card {
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover .arrow-right,
+  button:hover .arrow-right,
+  [role='button']:hover .arrow-right {
+    transform: translateX(var(--motion-arrow));
+  }
+  a:hover .arrow-left,
+  button:hover .arrow-left,
+  [role='button']:hover .arrow-left {
+    transform: translateX(calc(var(--motion-arrow) * -1));
+  }
+  a:hover .arrow-down,
+  button:hover .arrow-down,
+  [role='button']:hover .arrow-down {
+    transform: translateY(var(--motion-arrow));
+  }
+  a:hover .arrow-up-right,
+  button:hover .arrow-up-right,
+  [role='button']:hover .arrow-up-right {
+    transform: translate(var(--motion-arrow), calc(var(--motion-arrow) * -1));
+  }
+  .micro-card:hover {
+    background-color: var(--color-surface-2);
+  }
+}
+
+/* Ready-made states for a button whose click takes time. */
+.async-button[data-state='loading'] {
+  opacity: 0.8;
+}
+.async-button[data-state='success'] {
+  background-color: #a6a6a6;
+  color: #1b1b1d;
+}
+.async-button[data-state='error'] {
+  background-color: #5c141a;
+  color: #fff;
+}
+.async-button .spinner {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a:active,
+  button:active,
+  [role='button']:active,
+  .arrow,
+  .micro-card {
+    transition: none;
+  }
+  a:hover .arrow,
+  button:hover .arrow,
+  [role='button']:hover .arrow {
+    transform: none;
+  }
+  .async-button .spinner {
+    animation: none;
   }
 }
 

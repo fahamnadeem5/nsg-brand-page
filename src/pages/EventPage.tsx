@@ -21,7 +21,7 @@ export function EventPage({ event }: { event: EventItem }) {
             to="/events"
             className="inline-flex items-center gap-2 text-[13px] font-medium text-muted transition-colors hover:text-fg"
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="arrow arrow-left size-4" />
             All events
           </Link>
           <Reveal className="mt-6">
@@ -70,7 +70,7 @@ export function EventPage({ event }: { event: EventItem }) {
                     type="button"
                     onClick={() => setOpenIndex(i)}
                     aria-label={`Open photo ${i + 1}: ${image.alt}`}
-                    className="depth group relative block w-full overflow-hidden rounded-card-sm bg-surface text-left shadow-glow"
+                    className="depth group relative block w-full overflow-hidden rounded-card-sm bg-surface text-left shadow-glow transition-colors hover:bg-surface-2"
                   >
                     <img src={image.src} alt={image.alt} loading="lazy" className="block aspect-[4/3] w-full object-cover" />
                     <span className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-black/60 text-white opacity-90 transition-opacity group-hover:opacity-100">

@@ -14,7 +14,7 @@ export function Rentals() {
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {rentals.campuses.map((campus, i) => (
             <Reveal key={campus.name} delay={i * 0.1} className="h-full">
-              <article className="depth relative flex h-full flex-col overflow-hidden rounded-card bg-surface p-7 shadow-glow">
+              <article className="micro-card depth relative flex h-full flex-col overflow-hidden rounded-card bg-surface p-7 shadow-glow">
                 <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-accent">{campus.name}</p>
                 <h3 className="mt-4 text-[28px] font-semibold tracking-[-0.02em] sm:text-[32px]">{campus.title}</h3>
                 <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted">{campus.description}</p>
@@ -30,7 +30,7 @@ export function Rentals() {
                         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-control-lg bg-accent px-5 py-3 text-center text-[15px] font-bold text-white shadow-[0_12px_30px_-12px_rgb(226_55_47/0.9)] transition-colors hover:bg-[#f0453d]"
                       >
                         {button.label}
-                        <ArrowUpRight className="size-4 shrink-0" />
+                        <ArrowUpRight className="arrow arrow-up-right size-4 shrink-0" />
                       </a>
                     ) : (
                       <button

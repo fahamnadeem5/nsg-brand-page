@@ -130,14 +130,14 @@ export function Hero() {
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-7 text-[13px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_12px_30px_-12px_rgb(226_55_47/0.9)] transition-colors hover:bg-[#f0453d] sm:w-auto min-[1100px]:h-[clamp(36px,2.55cqw,48px)] min-[1100px]:px-[clamp(18px,1.6cqw,30px)] min-[1100px]:text-[clamp(11.5px,0.9cqw,14px)]"
           >
             {hero.links[0].label}
-            <ArrowDown className="size-4" />
+            <ArrowDown className="arrow arrow-down size-4" />
           </a>
           <Link
             to={hero.links[1].href}
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/[0.06] px-7 text-[13px] font-bold uppercase tracking-[0.08em] text-white backdrop-blur transition-colors hover:bg-white/[0.14] sm:w-auto min-[1100px]:h-[clamp(36px,2.55cqw,48px)] min-[1100px]:px-[clamp(18px,1.6cqw,30px)] min-[1100px]:text-[clamp(11.5px,0.9cqw,14px)]"
           >
             {hero.links[1].label}
-            <ArrowUpRight className="size-4" />
+            <ArrowUpRight className="arrow arrow-up-right size-4" />
           </Link>
         </div>
       </Container>

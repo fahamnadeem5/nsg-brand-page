@@ -21,7 +21,7 @@ export function Identity() {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {identity.pillars.map((pillar, i) => (
             <Reveal key={pillar.title} delay={i * 0.08} className="h-full">
-              <article className="depth relative flex h-full flex-col overflow-hidden rounded-card bg-surface p-7 shadow-glow">
+              <article className="micro-card depth relative flex h-full flex-col overflow-hidden rounded-card bg-surface p-7 shadow-glow">
                 <span className="text-[12px] font-medium tracking-[0.2em] text-accent">{pillar.index}</span>
                 <h3 className="mt-6 text-[28px] font-semibold tracking-[-0.02em] sm:text-[32px]">{pillar.title}</h3>
                 <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted">{pillar.description}</p>
