@@ -14,7 +14,18 @@
     <link rel="icon" type="image/png" href="/nsg-logo.png" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static fallback. Shown only if the app script does not run. -->
+      <main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#0b0707;color:#f5ecea;font-family:'Century Gothic',system-ui,sans-serif">
+        <p style="margin:0;font-weight:700;font-size:22px">Here to Serve!</p>
+        <h1 style="margin:0;font-size:clamp(32px,6vw,52px);line-height:1.04">Nixor Student Government</h1>
+        <p style="margin:0;color:#b39c99">The student body of Nixor College. One campus. One voice. One standard.</p>
+        <p style="margin:0">
+          <a href="#rentals" style="color:#e2372f;margin-right:16px">Rent a Space</a>
+          <a href="/events" style="color:#f5ecea">See Events</a>
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

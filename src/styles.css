@@ -211,6 +211,56 @@
 }
 
 /*
+  Hero opening reveal. Letters rise, fade in and clear a small blur, 30 ms
+  apart. The sentence and buttons follow. All runs once and ends by about
+  1.2 s. The text stays normal HTML, so it is there without JavaScript.
+*/
+.hero-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: hero-letter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+  will-change: transform, opacity, filter;
+}
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0ms);
+  will-change: transform, opacity;
+}
+@keyframes hero-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-letter,
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/*
   Shark-fin cursor. The component adds .nsg-cursor to <html> only on devices
   with a fine pointer, so touch devices keep their normal behaviour.
 */

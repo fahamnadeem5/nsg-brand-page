@@ -1,12 +1,19 @@
 import { motion } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 
 import { Container } from '../components/Container'
 import { Link } from '../lib/router'
 import { brand, hero } from '../content'
 
 const ease = [0.22, 1, 0.36, 1] as const
+
+// The headline as words of letters, numbered 0..n so each letter can start
+// 30 ms after the one before it.
+let letterNumber = 0
+const titleLetters = hero.title.split(' ').map((word) =>
+  word.split('').map((char) => ({ char, index: letterNumber++ })),
+)
 
 // Cabinet photo. If the file is missing, the dark overlay still carries the text.
 function CabinetPhoto({ className }: { className?: string }) {
@@ -83,29 +90,40 @@ export function Hero() {
           className="mt-2.5 h-[3px] w-10 rounded-full bg-accent min-[1100px]:mt-[0.32cqw] min-[1100px]:w-[clamp(34px,2.4cqw,56px)]"
         />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease }}
+        <h1
+          aria-label={hero.title}
           className="mt-3 text-balance text-[clamp(32px,6vw,52px)] font-bold leading-[1.04] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgb(0_0_0/0.5)] min-[1100px]:mt-[0.45cqw] min-[1100px]:whitespace-nowrap min-[1100px]:text-[clamp(30px,2.85cqw,58px)] min-[1100px]:leading-none"
         >
-          {hero.title}
-        </motion.h1>
+          <span aria-hidden="true">
+            {titleLetters.map((word, wordIndex) => (
+              <span key={wordIndex}>
+                <span className="inline-block whitespace-nowrap">
+                  {word.map((item) => (
+                    <span
+                      key={item.index}
+                      className="hero-letter"
+                      style={{ '--i': item.index } as CSSProperties}
+                    >
+                      {item.char}
+                    </span>
+                  ))}
+                </span>
+                {wordIndex < titleLetters.length - 1 ? ' ' : null}
+              </span>
+            ))}
+          </span>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.25, ease }}
-          className="mt-3 max-w-[36ch] text-pretty text-[15px] leading-relaxed text-white/85 sm:max-w-xl sm:text-[16px] min-[1100px]:mt-[0.35cqw] min-[1100px]:max-w-[70ch] min-[1100px]:text-[clamp(13px,0.95cqw,18px)] min-[1100px]:leading-[1.5]"
+        <p
+          className="hero-rise mt-3 max-w-[36ch] text-pretty text-[15px] leading-relaxed text-white/85 sm:max-w-xl sm:text-[16px] min-[1100px]:mt-[0.35cqw] min-[1100px]:max-w-[70ch] min-[1100px]:text-[clamp(13px,0.95cqw,18px)] min-[1100px]:leading-[1.5]"
+          style={{ '--delay': '660ms' } as CSSProperties}
         >
           {hero.description}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.35, ease }}
-          className="mt-5 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row min-[1100px]:mt-[0.7cqw] min-[1100px]:gap-2.5"
+        <div
+          className="hero-rise mt-5 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row min-[1100px]:mt-[0.7cqw] min-[1100px]:gap-2.5"
+          style={{ '--delay': '840ms' } as CSSProperties}
         >
           <a
             href={hero.links[0].href}
@@ -121,7 +139,7 @@ export function Hero() {
             {hero.links[1].label}
             <ArrowUpRight className="size-4" />
           </Link>
-        </motion.div>
+        </div>
       </Container>
 
       {/* Wide screens: holds the dock below the seated row so it never covers a face. */}
