@@ -70,7 +70,7 @@ export function QuickLinks() {
     <section
       aria-label="Quick links"
       data-pin-wrap
-      className="pin-wrap on-paper relative border-t border-line"
+      className="pin-wrap relative border-t border-line"
     >
       <div data-pin-stage className="pin-stage">
         <Container>

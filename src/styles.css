@@ -19,8 +19,6 @@
   --color-line: rgb(240 236 232 / 0.11);
   --color-line-strong: rgb(240 236 232 / 0.2);
   --color-fg: #f0ece8;
-  /* Warm off-white paper. The light end of the scroll backdrop. */
-  --color-paper: #f0ece8;
   --color-muted: #a6a6a6;
   --color-faint: #8c8788;
   /* Deep crimson for fills, rules and marks. */
@@ -495,18 +493,9 @@ button:disabled:active {
 
 /*
   Scroll-linked page. One loop (src/components/ScrollMotion.tsx) writes only
-  --nsg-light, --nsg-bg-shift, --nsg-fg-shift and --nsg-hero-fade, and each
-  is used below for opacity or transform only.
+  --nsg-bg-shift and --nsg-fg-shift, and each is used below for transform only.
+  The dark theme and the shark background stay the same.
 */
-
-/* Light end of the backdrop, laid over the shark layer. Opacity follows scroll. */
-.scroll-light {
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-paper);
-  opacity: var(--nsg-light, 0);
-  will-change: opacity;
-}
 
 /* Background layer: slow. The shark backdrop drifts down behind the page. */
 .shark-atmosphere,
@@ -520,35 +509,6 @@ button:disabled:active {
 .hero-fg {
   transform: translate3d(0, var(--nsg-fg-shift, 0px), 0);
   will-change: transform;
-}
-
-/* Hero content (normal speed) fades out before the backdrop turns light, so
-   the light text never sits on a mid-tone background. */
-.hero-fade {
-  opacity: var(--nsg-hero-fade, 1);
-  will-change: opacity;
-}
-
-/*
-  Light sections. The tokens flip inside this scope, so the same utilities
-  (text-fg, text-muted, bg-surface, border-line) read correctly on paper.
-  Accent text uses the deep crimson, which holds contrast on the light ground.
-*/
-.on-paper {
-  --color-bg: #f0ece8;
-  --color-surface: #e9e4dd;
-  --color-surface-2: #e3ded6;
-  --color-raised: #dad4cb;
-  --color-line: rgb(27 27 29 / 0.12);
-  --color-line-strong: rgb(27 27 29 / 0.22);
-  --color-fg: #1b1b1d;
-  --color-muted: #4a4a4d;
-  --color-faint: #5c5c61;
-  --color-accent: #941b2b;
-  --color-accent-2: #941b2b;
-  --color-accent-3: #5c5c61;
-  background-color: var(--color-paper);
-  color: var(--color-fg);
 }
 
 /*
@@ -580,8 +540,7 @@ button:disabled:active {
     padding: 48px 0;
   }
   .pin-tile,
-  .hero-fg,
-  .hero-fade {
+  .hero-fg {
     opacity: 1;
     transform: none;
     will-change: auto;

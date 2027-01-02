@@ -51,8 +51,6 @@ export function SharkBackground() {
         </Suspense>
       )}
       <div className="shark-veil" />
-      {/* Light end of the scroll backdrop. Opacity is set by ScrollMotion. */}
-      <div className="scroll-light" />
     </div>
   )
 }

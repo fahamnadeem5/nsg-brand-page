@@ -7,7 +7,7 @@ import { rentals } from '../content'
 
 export function Rentals() {
   return (
-    <section id="rentals" className="on-paper scroll-mt-24 border-t border-line py-16 sm:py-24">
+    <section id="rentals" className="scroll-mt-24 border-t border-line py-16 sm:py-24">
       <Container>
         <SectionHeading eyebrow={rentals.eyebrow} title={rentals.title} description={rentals.description} align="left" />
 

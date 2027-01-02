@@ -36,8 +36,8 @@ function CabinetPhoto({ className }: { className?: string }) {
 export function Hero() {
   return (
     <section id="top" data-hero className="@container relative isolate overflow-hidden pt-[73px]">
-      {/* Content layer: normal scroll speed. It fades out as the backdrop turns light. */}
-      <Container className="hero-fade pt-12 sm:pt-16">
+      {/* Content layer: normal scroll speed. */}
+      <Container className="pt-12 sm:pt-16">
         {/* Headline row */}
         <div className="flex items-end justify-between gap-6">
           <h1

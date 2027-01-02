@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
-const smooth = (t: number) => t * t * (3 - 2 * t)
 
 // One requestAnimationFrame loop ties the page motion to the scroll position.
-// It writes only transform and opacity: CSS variables for the backdrop, the
-// hero fade and the layer speeds, plus inline transforms on the pinned tiles.
-// It never blocks or changes normal scrolling. Under reduced motion it does
-// nothing, so every section shows in its resting state.
+// It writes only transform and opacity: CSS variables for the layer speeds,
+// plus inline transforms and opacity on the pinned tiles. The background stays
+// dark and the shark stays visible. It never blocks or changes normal
+// scrolling. Under reduced motion it does nothing, so every section shows in
+// its resting state.
 export function ScrollMotion() {
   useEffect(() => {
     const root = document.documentElement
@@ -22,10 +22,8 @@ export function ScrollMotion() {
     const tiles = Array.from(document.querySelectorAll<HTMLElement>('[data-pin-tile]'))
 
     const clear = () => {
-      root.style.removeProperty('--nsg-light')
       root.style.removeProperty('--nsg-bg-shift')
       root.style.removeProperty('--nsg-fg-shift')
-      root.style.removeProperty('--nsg-hero-fade')
       for (const tile of tiles) {
         tile.style.removeProperty('transform')
         tile.style.removeProperty('opacity')
@@ -36,13 +34,7 @@ export function ScrollMotion() {
     const apply = (y: number) => {
       const heroH = hero?.offsetHeight || window.innerHeight
 
-      // 1. Backdrop from dark to light as the visitor leaves the first
-      // screen. A pure function of scroll position, so it runs backward too.
-      const leave = clamp01(y / Math.max(heroH, 1))
-      const light = smooth(clamp01((leave - 0.3) / 0.62))
-      root.style.setProperty('--nsg-light', light.toFixed(3))
-
-      // 2. Three layers, three speeds.
+      // Three layers, three speeds.
       // Background (shark backdrop): slow. It drifts down behind the page.
       const span = Math.min(y, heroH * 1.15)
       root.style.setProperty('--nsg-bg-shift', `${(span * 0.14).toFixed(2)}px`)
@@ -50,12 +42,7 @@ export function ScrollMotion() {
       // Foreground (cabinet photo): faster. It rises ahead of the scroll.
       root.style.setProperty('--nsg-fg-shift', `${(-span * 0.2).toFixed(2)}px`)
 
-      // Hero copy fades out before the backdrop turns light, so the light
-      // text never sits on a mid-tone background.
-      const fade = 1 - smooth(clamp01((leave - 0.12) / 0.24))
-      root.style.setProperty('--nsg-hero-fade', fade.toFixed(3))
-
-      // 3. Pinned next section. While the stage holds for one screen, the
+      // Pinned next section. While the stage holds for one screen, the
       // focus moves from tile to tile. Transform and opacity only.
       if (pinWrap && pinStage && tiles.length > 0) {
         const rect = pinWrap.getBoundingClientRect()
