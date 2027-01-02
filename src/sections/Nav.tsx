@@ -35,8 +35,8 @@ export function Nav() {
   }, [open])
 
   return (
-    // Solid bar. It never lets the photo show through.
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
+    // Transparent so the fixed shark layer shows through; the mobile menu stays solid.
+    <header className="fixed inset-x-0 top-0 z-50 transition-colors duration-300 bg-transparent">
       <Container className="relative flex h-[72px] items-center justify-between gap-4">
         <Logo />
         <ul className="hidden items-stretch gap-1 lg:flex">
