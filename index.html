@@ -29,6 +29,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Questrial is the web fallback for Century Gothic. -->
     <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet" />
+    <!-- The hero team photo is the largest thing on the first screen. Start it early. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/team/cabinet-1-1280.webp"
+      imagesrcset="/team/cabinet-1-480.webp 480w, /team/cabinet-1-768.webp 768w, /team/cabinet-1-1280.webp 1280w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>

@@ -1,18 +1,13 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 
-gsap.registerPlugin(ScrollTrigger)
-
-const EASE = 'power3.out'
-
-// Subtle fade-and-rise on scroll, driven by GSAP ScrollTrigger. Wrap any
-// block; stagger siblings with `delay`. Reduced motion shows the block at once.
+// Subtle fade-and-rise on first view. No animation library: one
+// IntersectionObserver adds a class, and CSS does the fade. Stagger siblings
+// with `delay` (seconds). Reduced motion shows the block at once.
 export function Reveal({
   children,
   delay = 0,
   className,
-  y = 24,
+  y = 16,
   once = true,
 }: {
   children: ReactNode
@@ -23,35 +18,39 @@ export function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null)
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const el = ref.current
     if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { opacity: 0, y },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          delay,
-          ease: EASE,
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once,
-          },
-        },
-      )
-    }, el)
-
-    return () => ctx.revert()
-  }, [delay, y, once])
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
+      el.classList.add('is-in')
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            el.classList.add('is-in')
+            if (once) observer.unobserve(el)
+          } else if (!once) {
+            el.classList.remove('is-in')
+          }
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [once])
 
   return (
-    <div ref={ref} className={className}>
+    <div
+      ref={ref}
+      className={className ? `reveal ${className}` : 'reveal'}
+      style={{ '--reveal-delay': `${delay * 1000}ms`, '--reveal-y': `${y}px` } as CSSProperties}
+    >
       {children}
     </div>
   )

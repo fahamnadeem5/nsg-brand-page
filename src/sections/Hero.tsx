@@ -26,6 +26,7 @@ export function Hero() {
             width={1280}
             height={960}
             alt={hero.backdropAlt}
+            loading="eager"
             fetchPriority="high"
             decoding="async"
             className="block h-auto w-full"
@@ -60,11 +61,11 @@ export function Hero() {
             <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
               <a href={hero.links[0].href} className="btn btn-primary">
                 {hero.links[0].label}
-                <ArrowDown className="arrow arrow-down size-4" />
+                <ArrowDown aria-hidden className="arrow arrow-down size-4" />
               </a>
               <Link to={hero.links[1].href} className="btn btn-ghost">
                 {hero.links[1].label}
-                <ArrowUpRight className="arrow arrow-up-right size-4" />
+                <ArrowUpRight aria-hidden className="arrow arrow-up-right size-4" />
               </Link>
             </div>
             <div className="flex flex-col gap-1.5 text-[14px] leading-[1.6] text-muted lg:items-end lg:text-right">

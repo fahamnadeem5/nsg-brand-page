@@ -34,7 +34,7 @@ export function Rentals() {
                         className="btn btn-primary"
                       >
                         {button.label}
-                        <ArrowUpRight className="arrow arrow-up-right size-4 shrink-0" />
+                        <ArrowUpRight aria-hidden className="arrow arrow-up-right size-4 shrink-0" />
                       </a>
                     ) : (
                       <button

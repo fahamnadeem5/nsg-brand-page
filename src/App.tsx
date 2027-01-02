@@ -70,10 +70,13 @@ export function App() {
 
   return (
     <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <SharkCursor />
       <SharkBackground />
       <Nav />
-      <div className="relative z-10">
+      <div id="main" tabIndex={-1} className="relative z-10">
         {page}
         <Footer />
       </div>

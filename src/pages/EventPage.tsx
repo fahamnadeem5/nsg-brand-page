@@ -24,7 +24,7 @@ export function EventPage({ event }: { event: EventItem }) {
             to="/events"
             className="inline-flex items-center gap-2 text-[15px] text-muted transition-colors hover:text-fg"
           >
-            <ArrowLeft className="arrow arrow-left size-4" />
+            <ArrowLeft aria-hidden className="arrow arrow-left size-4" />
             All events
           </Link>
           <Reveal className="mt-8">
@@ -114,7 +114,7 @@ export function EventPage({ event }: { event: EventItem }) {
                           className="block aspect-[4/3] w-full object-cover motion-safe:transition-opacity motion-safe:duration-500 group-hover:opacity-85"
                         />
                         <span className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-black/60 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                          <Expand className="size-4" />
+                          <Expand aria-hidden className="size-4" />
                         </span>
                       </span>
                       <span className="mt-3 block text-[14px] leading-[1.6] text-muted">{image.caption}</span>

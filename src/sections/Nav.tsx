@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
@@ -23,6 +22,16 @@ export function Nav() {
     return () => {
       document.body.style.overflow = ''
     }
+  }, [open])
+
+  // Close the menu with Escape.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
   return (
@@ -55,45 +64,37 @@ export function Nav() {
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
             className="grid size-10 place-items-center rounded-full text-white transition-colors hover:bg-white/[0.08] lg:hidden"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
           </button>
         </span>
       </Container>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="sheet"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="border-t border-line bg-bg lg:hidden"
-          >
-            <Container className="py-4">
-              <ul className="grid grid-cols-2 gap-x-6">
-                {nav.links.map((link) => (
-                  <MobileLink key={link.label} label={link.label} href={link.href} onNavigate={() => setOpen(false)} />
-                ))}
-              </ul>
-              <a
-                href={instagram.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="mt-3 flex h-12 items-center gap-2.5 border-t border-line px-1 pt-1 text-[16px] text-fg transition-colors hover:text-white"
-              >
-                <InstagramIcon className="size-5" />
-                {instagram.handle}
-              </a>
-              <p className="mt-2 border-t border-line px-1 pt-3 text-[13px] text-faint">Session {nav.session}</p>
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <div id="mobile-menu" className="sheet border-t border-line bg-bg lg:hidden">
+          <Container className="py-4">
+            <ul className="grid grid-cols-2 gap-x-6">
+              {nav.links.map((link) => (
+                <MobileLink key={link.label} label={link.label} href={link.href} onNavigate={() => setOpen(false)} />
+              ))}
+            </ul>
+            <a
+              href={instagram.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="mt-3 flex h-12 items-center gap-2.5 border-t border-line px-1 pt-1 text-[16px] text-fg transition-colors hover:text-white"
+            >
+              <InstagramIcon className="size-5" />
+              {instagram.handle}
+            </a>
+            <p className="mt-2 border-t border-line px-1 pt-3 text-[13px] text-faint">Session {nav.session}</p>
+          </Container>
+        </div>
+      )}
     </header>
   )
 }

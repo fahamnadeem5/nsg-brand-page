@@ -41,9 +41,16 @@
   html {
     background-color: var(--color-bg);
     color-scheme: dark;
-    overscroll-behavior-y: none;
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
+  }
+  /* Only stop rubber-band chaining on mouse-driven browsers. Touch keeps
+     its normal pull-to-refresh gesture. */
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior-y: none;
+    }
   }
   body {
     background-color: var(--color-bg);
@@ -53,6 +60,17 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
+    -webkit-tap-highlight-color: rgb(241 237 233 / 0.08);
+  }
+  a,
+  button,
+  [role='button'],
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+  #main:focus-visible {
+    outline: none;
   }
   ::selection {
     background: rgb(156 28 44 / 0.55);
@@ -88,6 +106,81 @@
   --focus-offset: 3px;
 }
 
+/* One grid for the whole site. Side padding clears phone notches and rounded corners. */
+.site-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: max(1.5rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-right));
+}
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: max(2.5rem, env(safe-area-inset-left)) max(2.5rem, env(safe-area-inset-right));
+  }
+}
+
+/* Keyboard users can jump straight past the nav. */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 10000;
+  border-radius: var(--radius-brand);
+  background: var(--color-fg);
+  color: var(--color-bg);
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transform: translateY(-250%);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Reveal.tsx adds .is-in when the block first enters the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 16px));
+  transition:
+    opacity 0.6s var(--motion-ease) var(--reveal-delay, 0ms),
+    transform 0.6s var(--motion-ease) var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .skip-link {
+    transition: none;
+  }
+}
+
+/* Mobile menu sheet. A short fade and slide on open. */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.sheet {
+  animation: sheet-in 0.2s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}
+
 /* Actions. One radius, normal case, red only for the primary action. */
 .btn {
   display: inline-flex;
@@ -112,6 +205,9 @@
 .btn-primary:hover {
   background-color: #a62335;
 }
+.btn-primary:active {
+  background-color: #851726;
+}
 .btn-ghost {
   border: 1px solid var(--color-line-strong);
   background-color: transparent;
@@ -120,6 +216,9 @@
 .btn-ghost:hover {
   border-color: rgb(240 236 232 / 0.34);
   background-color: rgb(255 255 255 / 0.05);
+}
+.btn-ghost:active {
+  background-color: rgb(255 255 255 / 0.09);
 }
 
 .arrow {
@@ -235,28 +334,80 @@
   drift. It stays centred and faint so the dark brand stays present without
   competing with the content.
 */
+/*
+  3D shark background. Fixed behind all page content, never takes pointer
+  events. The canvas is transparent so the site background stays visible.
+*/
 .shark-layer {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(62% 56% at 70% 28%, rgb(156 28 44 / 0.1) 0%, transparent 70%);
 }
-.shark-emblem {
+.shark-atmosphere {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(50vw, 700px);
-  height: auto;
-  translate: -50% -50%;
-  opacity: 0.09;
-  user-select: none;
+  inset: 0;
+  background:
+    radial-gradient(58% 55% at 68% 42%, rgb(153 31 43 / 0.16) 0%, transparent 70%),
+    radial-gradient(75% 65% at 30% 72%, rgb(27 27 29 / 0.75) 0%, transparent 78%),
+    linear-gradient(to bottom, rgb(27 27 29 / 0.35) 0%, rgb(27 27 29 / 0.5) 100%);
 }
+/* Flat obsidian scrim between the background and the page text. It keeps
+   type contrast strong over the emblem without changing the shark itself. */
 .shark-veil {
   position: absolute;
   inset: 0;
-  background: rgb(18 18 20 / 0.3);
+  background: rgb(27 27 29 / 0.7);
+}
+.shark-canvas-host,
+.shark-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.shark-canvas {
+  opacity: 0;
+  animation: shark-fade-in 0.8s ease-out 0.05s both;
+}
+.shark-fallback {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(59vw, 900px);
+  height: auto;
+  translate: -50% -50%;
+  opacity: 0.94;
+  transition: opacity 0.5s ease;
+}
+.shark-fallback.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0.5s;
+}
+@keyframes shark-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 900px) {
+  /* The emblem is dimmer and smaller on phones, so text stays easy to read. */
+  .shark-canvas-host {
+    opacity: 0.5;
+  }
+  .shark-fallback {
+    left: 50%;
+    top: 50%;
+    width: 88vw;
+    opacity: 0.6;
+  }
 }
 @media (max-width: 900px) {
   .shark-emblem {

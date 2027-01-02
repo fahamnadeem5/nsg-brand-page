@@ -49,7 +49,7 @@ export function Events() {
                         <h2 className="font-display text-[clamp(28px,3vw,40px)] font-normal leading-[1.08] tracking-[-0.02em] text-fg">
                           {event.name}
                         </h2>
-                        <ArrowUpRight className="arrow arrow-up-right size-5 shrink-0 text-muted transition-colors group-hover:text-fg" />
+                        <ArrowUpRight aria-hidden className="arrow arrow-up-right size-5 shrink-0 text-muted transition-colors group-hover:text-fg" />
                       </span>
                       <span className="mt-3 block max-w-[46ch] text-pretty text-[16px] leading-[1.7] text-muted">
                         {event.blurb}
