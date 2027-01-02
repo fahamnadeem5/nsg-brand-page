@@ -11,6 +11,7 @@ function TileBody({ item }: { item: (typeof quickLinks)[number] }) {
         src={item.image}
         alt=""
         loading="lazy"
+        decoding="async"
         className="size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-[1.04]"
         style={{ objectPosition: item.position }}
       />
@@ -19,7 +20,7 @@ function TileBody({ item }: { item: (typeof quickLinks)[number] }) {
   if (item.kind === 'logo') {
     return (
       <span className="relative block size-full bg-[#f7f1ef]">
-        <img src="/nsg-logo.png" alt="" loading="lazy" className="absolute inset-0 size-full object-contain p-2.5" />
+        <img src="/nsg-logo.png" alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-contain p-2.5" />
       </span>
     )
   }

@@ -89,6 +89,15 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
     const host = hostRef.current
     if (!host) return
 
+    // The emblem turns slowly, so it does not need a full 60 fps redraw. Phones
+    // get a lower pixel ratio too: the canvas is half dimmed there, and fewer
+    // pixels fill means less GPU work while the page scrolls.
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const coarse = !finePointer.matches
+    const MAX_FPS = coarse ? 24 : 30
+    const MIN_FRAME_MS = 1000 / MAX_FPS
+    const MAX_PIXEL_RATIO = coarse ? 1.25 : 1.5
+
     let disposed = false
     let raf = 0
     let renderer: THREE.WebGLRenderer
@@ -102,7 +111,7 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO))
     renderer.domElement.className = 'shark-canvas'
     host.appendChild(renderer.domElement)
 
@@ -188,8 +197,7 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
 
     // Mouse target: -1..1 on each axis.
     const pointer = { x: 0, y: 0, lastMove: -Infinity }
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
-    let touchMode = !finePointer.matches
+    let touchMode = coarse
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return
@@ -272,11 +280,14 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
     const clock = new THREE.Clock()
     const state = { yaw: 0, pitch: 0, activity: 0 }
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let lastDraw = -Infinity
 
-    const frame = () => {
+    const frame = (stamp: number) => {
       raf = 0
       if (disposed || covered || !pageVisible || !onScreen || prefersReduced.matches) return
       raf = requestAnimationFrame(frame)
+      if (stamp - lastDraw < MIN_FRAME_MS) return
+      lastDraw = stamp
 
       const dt = Math.min(clock.getDelta(), 0.05)
       const t = clock.elapsedTime
@@ -316,6 +327,7 @@ export default function SharkScene({ onReady }: { onReady: () => void }) {
       const shouldRun = !covered && pageVisible && onScreen && !prefersReduced.matches
       if (shouldRun && !raf) {
         clock.getDelta()
+        lastDraw = -Infinity
         raf = requestAnimationFrame(frame)
       } else if (!shouldRun && raf) {
         cancelAnimationFrame(raf)

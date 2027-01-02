@@ -14,7 +14,7 @@ export function LogoMark({ className }: { className?: string }) {
         className,
       )}
     >
-      <img src={LOGO_SRC} alt="" aria-hidden className="size-full object-contain p-0.5" />
+      <img src={LOGO_SRC} alt="" aria-hidden decoding="async" className="size-full object-contain p-0.5" />
     </span>
   )
 }

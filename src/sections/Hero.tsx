@@ -23,7 +23,7 @@ const headlineColors = ['text-accent-2', 'text-fg', 'text-accent-2']
 function CabinetPhoto({ className }: { className?: string }) {
   const [failed] = useState(false)
   if (failed) return null
-  return <img src={hero.backdrop} alt={hero.backdropAlt} className={className} />
+  return <img src={hero.backdrop} alt={hero.backdropAlt} decoding="async" className={className} />
 }
 
 /*

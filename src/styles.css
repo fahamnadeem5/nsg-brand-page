@@ -205,13 +205,11 @@
   opacity: 0;
   animation: hero-letter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--i, 0) * 30ms);
-  will-change: transform, opacity, filter;
 }
 .hero-rise {
   opacity: 0;
   animation: hero-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--delay, 0ms);
-  will-change: transform, opacity;
 }
 @keyframes hero-letter {
   from {
@@ -453,6 +451,10 @@ button:disabled:active {
 }
 .shark-fallback.is-hidden {
   opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0.5s;
 }
 @keyframes shark-fade-in {
   from {
@@ -492,22 +494,17 @@ button:disabled:active {
 }
 
 /*
-  Scroll-linked page. One loop (src/components/ScrollMotion.tsx) writes only
-  --nsg-bg-shift and --nsg-fg-shift, and each is used below for transform only.
-  The dark theme and the shark background stay the same.
+  Scroll-linked page. ScrollMotion.tsx writes transform directly on the
+  background layers, the hero foreground and the pinned tiles. The dark theme
+  and the shark background stay the same. Only the elements that move keep a
+  permanent compositor layer.
 */
 
 /* Background layer: slow. The shark backdrop drifts down behind the page. */
 .shark-atmosphere,
 .shark-canvas-host,
-.shark-fallback {
-  transform: translate3d(0, var(--nsg-bg-shift, 0px), 0);
-  will-change: transform;
-}
-
-/* Hero foreground layer: faster. The cabinet photo rises ahead of the scroll. */
+.shark-fallback,
 .hero-fg {
-  transform: translate3d(0, var(--nsg-fg-shift, 0px), 0);
   will-change: transform;
 }
 
@@ -539,10 +536,18 @@ button:disabled:active {
     height: auto;
     padding: 48px 0;
   }
+  .shark-atmosphere,
+  .shark-canvas-host,
+  .shark-fallback,
   .pin-tile,
   .hero-fg {
     opacity: 1;
     transform: none;
     will-change: auto;
   }
+}
+
+/* The wing marquee pauses while it is off screen. */
+.marquee.is-paused {
+  animation-play-state: paused;
 }

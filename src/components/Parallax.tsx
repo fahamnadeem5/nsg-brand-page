@@ -34,7 +34,9 @@ export function Parallax({
             trigger: el,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.6,
+            // Track the scroll directly. No extra easing tween runs after the
+            // scroll stops, so the image follows the finger with no lag.
+            scrub: true,
           },
         },
       )
