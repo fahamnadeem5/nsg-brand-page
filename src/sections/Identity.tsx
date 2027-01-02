@@ -4,7 +4,7 @@ import { identity } from '../content'
 
 export function Identity() {
   return (
-    <section id="identity" className="scroll-mt-24 border-t border-line py-20 sm:py-28 lg:py-36">
+    <section id="identity" className="scroll-mt-24 py-20 sm:py-28 lg:py-36">
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
           <Reveal className="lg:col-span-7">
@@ -20,12 +20,12 @@ export function Identity() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid border-t border-line-strong sm:grid-cols-3 sm:gap-x-10 lg:mt-24">
+        <div className="mt-16 grid sm:grid-cols-3 sm:gap-x-10 lg:mt-24">
           {identity.pillars.map((pillar, i) => (
             <Reveal
               key={pillar.title}
               delay={i * 0.08}
-              className="border-b border-line last:border-b-0 sm:border-b-0 sm:border-r sm:border-line sm:last:border-r-0"
+              className=""
             >
               <article className="flex h-full flex-col py-8 sm:pr-6">
                 <span className="text-[14px] text-accent-2">{pillar.index}</span>

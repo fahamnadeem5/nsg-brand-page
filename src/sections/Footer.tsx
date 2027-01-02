@@ -24,7 +24,7 @@ function FooterLink({ label, href }: { label: string; href: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-line pb-12 pt-20">
+    <footer className="pb-12 pt-20">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-6">
           {/* Brand */}
@@ -77,7 +77,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col-reverse items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+        <div className="mt-16 flex flex-col-reverse items-start justify-between gap-4 pt-8 sm:flex-row sm:items-center">
           <p className="text-[14px] text-faint">{footer.legal}</p>
           <p className="text-[14px] text-faint">Session {nav.session}</p>
         </div>

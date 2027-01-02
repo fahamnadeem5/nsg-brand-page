@@ -5,7 +5,7 @@ import { wings } from '../content'
 // The wings of NSG as a quiet, static list. No marquee and no motion.
 export function LogoCloud() {
   return (
-    <section id="wings" className="scroll-mt-24 border-t border-line py-20 sm:py-28">
+    <section id="wings" className="scroll-mt-24 py-20 sm:py-28">
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
           <Reveal className="lg:col-span-5">
@@ -18,7 +18,7 @@ export function LogoCloud() {
             {wings.items.map((name, i) => (
               <li key={name}>
                 <Reveal delay={Math.min(i, 5) * 0.04}>
-                  <span className="flex items-center gap-3 border-b border-line py-4 text-[clamp(17px,1.5vw,21px)] leading-tight text-fg">
+                  <span className="flex items-center gap-3 py-4 text-[clamp(17px,1.5vw,21px)] leading-tight text-fg">
                     <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent-2" />
                     {name}
                   </span>

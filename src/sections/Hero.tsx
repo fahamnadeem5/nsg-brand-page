@@ -106,7 +106,7 @@ export function Hero() {
           </p>
         </Container>
         <Container>
-          <div className="flex items-center justify-between border-t border-white/15 pb-5 pt-4 text-[12px] uppercase tracking-[0.2em] text-white/65 min-[1100px]:text-[11px]">
+          <div className="flex items-center justify-between pb-5 pt-4 text-[12px] uppercase tracking-[0.2em] text-white/65 min-[1100px]:text-[11px]">
             <span>{hero.session}</span>
             <span className="hidden sm:inline">{brand.tagline}</span>
             <span>Karachi</span>

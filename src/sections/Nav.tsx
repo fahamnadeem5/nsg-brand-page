@@ -90,7 +90,7 @@ export function Nav() {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="sheet border-t border-line bg-bg lg:hidden"
+          className="sheet bg-bg lg:hidden"
         >
           <Container className="py-4">
             <ul className="grid grid-cols-2 gap-x-6">
@@ -103,12 +103,12 @@ export function Nav() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-3 flex h-12 items-center gap-2.5 border-t border-line px-1 pt-1 text-[16px] text-fg transition-colors hover:text-white"
+              className="mt-3 flex h-12 items-center gap-2.5 px-1 pt-1 text-[16px] text-fg transition-colors hover:text-white"
             >
               <InstagramIcon className="size-5" />
               {instagram.handle}
             </a>
-            <p className="mt-2 border-t border-line px-1 pt-3 text-[13px] text-faint">Session {nav.session}</p>
+            <p className="mt-2 px-1 pt-3 text-[13px] text-faint">Session {nav.session}</p>
           </Container>
         </div>
       )}
@@ -150,7 +150,7 @@ function NavLink({ label, href }: { label: string; href: string }) {
 function MobileLink({ label, href, onNavigate }: { label: string; href: string; onNavigate: () => void }) {
   const to = useSectionHref(href)
   const className =
-    'flex h-12 items-center border-b border-line text-[16px] text-fg transition-colors hover:text-white'
+    'flex h-12 items-center text-[16px] text-fg transition-colors hover:text-white'
   if (to.startsWith('/')) {
     return (
       <li>

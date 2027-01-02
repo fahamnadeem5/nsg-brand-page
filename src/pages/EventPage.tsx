@@ -81,7 +81,7 @@ export function EventPage({ event }: { event: EventItem }) {
       </section>
 
       {photos.length > 0 && (
-        <section className="border-t border-line py-20 sm:py-28">
+        <section className="py-20 sm:py-28">
           <Container>
             <Reveal className="flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -127,7 +127,7 @@ export function EventPage({ event }: { event: EventItem }) {
         </section>
       )}
 
-      <section className="border-t border-line py-16 sm:py-24">
+      <section className="py-16 sm:py-24">
         <Container>
           <h2 className="text-[15px] text-muted">More events</h2>
           <ul className="mt-6 flex flex-wrap gap-3">

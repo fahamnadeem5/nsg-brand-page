@@ -76,7 +76,7 @@ function TileInner({ item }: { item: (typeof quickLinks)[number] }) {
 
 export function QuickLinks() {
   return (
-    <section aria-label="Quick links" className="border-t border-line py-16 sm:py-24">
+    <section aria-label="Quick links" className="py-16 sm:py-24">
       <Container>
         <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
           {quickLinks.map((item, i) => (

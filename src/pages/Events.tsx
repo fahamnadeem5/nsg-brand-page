@@ -9,7 +9,7 @@ import { Link } from '../lib/router'
 export function Events() {
   return (
     <div className="pt-[72px]">
-      <section className="border-b border-line py-20 sm:py-28">
+      <section className="py-20 sm:py-28">
         <Container>
           <Reveal>
             <p className="text-[15px] text-muted">NSG Events</p>
