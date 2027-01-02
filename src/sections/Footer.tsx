@@ -7,7 +7,7 @@ import { Link, usePathname } from '../lib/router'
 function FooterLink({ label, href }: { label: string; href: string }) {
   const pathname = usePathname().replace(/\/+$/, '') || '/'
   const to = href.startsWith('/#') && pathname === '/' ? href.slice(1) : href
-  const className = 'text-[15px] text-muted transition-colors hover:text-fg'
+  const className = 'inline-flex min-h-11 items-center text-[15px] text-muted transition-colors hover:text-fg'
   if (to.startsWith('/')) {
     return (
       <Link to={to} className={className}>

@@ -22,7 +22,7 @@ export function EventPage({ event }: { event: EventItem }) {
         <Container className="pt-10 sm:pt-14">
           <Link
             to="/events"
-            className="inline-flex items-center gap-2 text-[15px] text-muted transition-colors hover:text-fg"
+            className="inline-flex min-h-11 items-center gap-2 text-[15px] text-muted transition-colors hover:text-fg"
           >
             <ArrowLeft aria-hidden className="arrow arrow-left size-4" />
             All events
