@@ -5,49 +5,63 @@ import { Reveal } from '../components/Reveal'
 import { events } from '../events'
 import { Link } from '../lib/router'
 
+// Events index. Large image-led cards, each led by its cover photo.
 export function Events() {
   return (
-    <div className="pt-[73px]">
-      <section className="border-b border-line py-16 sm:py-24">
+    <div className="pt-[72px]">
+      <section className="border-b border-line py-20 sm:py-28">
         <Container>
           <Reveal>
-            <p className="mb-4 flex items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-muted">
-              <span aria-hidden className="h-px w-6 bg-accent-2" />
-              NSG Events
-            </p>
-            <h1 className="max-w-3xl text-balance font-display text-[clamp(40px,5.6vw,64px)] font-normal leading-[1.0] tracking-[-0.03em]">
+            <p className="text-[15px] text-muted">NSG Events</p>
+            <h1 className="mt-5 max-w-4xl text-balance font-display text-[clamp(40px,6vw,84px)] font-normal leading-[1.0] tracking-[-0.03em]">
               Four events. One standard.
             </h1>
-            <p className="mt-4 max-w-xl text-pretty text-[17px] leading-[1.7] text-muted sm:text-[18px]">
+            <p className="mt-6 max-w-xl text-pretty text-[17px] leading-[1.7] text-muted sm:text-[20px]">
               Each event has its own page with a writeup and a photo gallery. Open an event to see more.
             </p>
           </Reveal>
         </Container>
       </section>
 
-      <section className="py-16">
+      <section className="py-20 sm:py-28">
         <Container>
-          <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
-            {events.map((event, i) => (
-              <li key={event.slug} className="h-full">
-                <Reveal delay={i * 0.06} className="h-full">
-                  <Link
-                    to={`/events/${event.slug}`}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-[8px] border border-line bg-surface p-6 transition-colors hover:border-line-strong hover:bg-surface-2 sm:p-8"
-                  >
-                    <span className="text-[12px] font-medium uppercase tracking-[0.2em] text-muted">
-                      Event {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <h2 className="mt-4 text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]">{event.name}</h2>
-                    <p className="mt-4 text-pretty text-[16px] leading-[1.7] text-muted">{event.blurb}</p>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-8 text-[14px] font-medium text-fg">
-                      View event
-                      <ArrowUpRight className="arrow arrow-up-right size-4" />
-                    </span>
-                  </Link>
-                </Reveal>
-              </li>
-            ))}
+          <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-20">
+            {events.map((event, i) => {
+              const cover = event.gallery[0]
+              return (
+                <li key={event.slug} className="h-full">
+                  <Reveal delay={i * 0.06} className="h-full">
+                    <Link to={`/events/${event.slug}`} className="group block h-full">
+                      {cover && (
+                        <span className="block aspect-[4/3] overflow-hidden rounded-brand border border-line bg-surface">
+                          <img
+                            src={cover.src}
+                            alt={cover.alt}
+                            width={1200}
+                            height={900}
+                            loading="lazy"
+                            decoding="async"
+                            className="block size-full object-cover motion-safe:transition-opacity motion-safe:duration-500 group-hover:opacity-85"
+                          />
+                        </span>
+                      )}
+                      <span className="mt-6 flex items-baseline justify-between gap-4">
+                        <h2 className="font-display text-[clamp(28px,3vw,40px)] font-normal leading-[1.08] tracking-[-0.02em] text-fg">
+                          {event.name}
+                        </h2>
+                        <ArrowUpRight className="arrow arrow-up-right size-5 shrink-0 text-muted transition-colors group-hover:text-fg" />
+                      </span>
+                      <span className="mt-3 block max-w-[46ch] text-pretty text-[16px] leading-[1.7] text-muted">
+                        {event.blurb}
+                      </span>
+                      <span className="mt-4 inline-flex text-[15px] text-fg underline decoration-line-strong underline-offset-[5px] transition-colors group-hover:decoration-fg">
+                        View event
+                      </span>
+                    </Link>
+                  </Reveal>
+                </li>
+              )
+            })}
           </ul>
         </Container>
       </section>

@@ -1,42 +1,28 @@
-import { useEffect, useRef } from 'react'
-
 import { Container } from '../components/Container'
 import { Reveal } from '../components/Reveal'
 import { wings } from '../content'
 
-// The wings of NSG as a slow type band. Each name is set in bold small caps
-// with a red dot between, so the row reads like a Nixor signage line.
+// The wings of NSG as a quiet, static list. No marquee and no motion.
 export function LogoCloud() {
-  const doubled = [...wings.items, ...wings.items]
-  const marqueeRef = useRef<HTMLUListElement>(null)
-
-  // The band is an endless CSS animation. Pause it while it is off screen so
-  // it does not use the compositor during other parts of the scroll.
-  useEffect(() => {
-    const el = marqueeRef.current
-    if (!el || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(([entry]) => {
-      el.classList.toggle('is-paused', !entry.isIntersecting)
-    })
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section id="wings" className="scroll-mt-24 border-t border-line py-8 sm:py-12">
+    <section id="wings" className="scroll-mt-24 border-t border-line py-20 sm:py-28">
       <Container>
-        <Reveal>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-[11.5px] font-bold uppercase tracking-[0.2em] text-muted">The wings</p>
-            <p className="text-[12px] text-muted">{wings.label}</p>
-          </div>
-        </Reveal>
-        <div className="section-mask relative mt-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
-          <ul ref={marqueeRef} className="marquee flex w-max animate-marquee items-center gap-8 pr-8 hover:[animation-play-state:paused]">
-            {doubled.map((name, i) => (
-              <li key={`${name}-${i}`} className="flex items-center gap-8">
-                <span className="text-[13px] font-bold uppercase tracking-[0.16em] text-fg/75">{name}</span>
-                <span aria-hidden className="size-1 rounded-full bg-accent-2/80" />
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
+          <Reveal className="lg:col-span-5">
+            <p className="text-[15px] text-muted">The wings</p>
+            <h2 className="mt-4 max-w-[12ch] text-balance font-display text-[clamp(34px,4.4vw,60px)] font-normal leading-[1.04] tracking-[-0.03em] text-fg">
+              {wings.label}
+            </h2>
+          </Reveal>
+          <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
+            {wings.items.map((name, i) => (
+              <li key={name}>
+                <Reveal delay={Math.min(i, 5) * 0.04}>
+                  <span className="flex items-center gap-3 border-b border-line py-4 text-[clamp(17px,1.5vw,21px)] leading-tight text-fg">
+                    <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent-2" />
+                    {name}
+                  </span>
+                </Reveal>
               </li>
             ))}
           </ul>

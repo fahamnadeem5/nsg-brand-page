@@ -1,98 +1,41 @@
 @import 'tailwindcss';
 
 /*
-  Design tokens. Everything rounded is a squircle (see the global rule below),
-  so radii run a step larger than a plain border-radius would. Spacing in
-  components follows an 8px scale (8, 16, 24, 32, 48, 64, 96).
+  NSG design tokens. One font family (Century Gothic), one corner radius,
+  one grid (Container, max 1200px), generous spacing on an 8px scale.
+  Red is used only for actions and small accents.
 */
 @theme {
-  /* Manrope for body text, navigation and buttons (loaded in index.html). */
-  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Display serif for large headings, in the spirit of the Nixor College wordmark. */
-  --font-display: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', serif;
+  /* Century Gothic for headings and body. Questrial is the web fallback. */
+  --font-sans: 'Century Gothic', 'CenturyGothic', 'Questrial', 'URW Gothic', 'Avant Garde', system-ui, sans-serif;
+  --font-display: 'Century Gothic', 'CenturyGothic', 'Questrial', 'URW Gothic', 'Avant Garde', system-ui, sans-serif;
 
-  /* NSG palette: carbon black, deep crimson, soft silver and warm off-white. */
-  --color-bg: #1b1b1d;
-  --color-surface: #222224;
-  --color-surface-2: #29292c;
-  --color-raised: #313135;
-  --color-line: rgb(240 236 232 / 0.11);
-  --color-line-strong: rgb(240 236 232 / 0.2);
-  --color-fg: #f0ece8;
-  --color-muted: #a6a6a6;
-  --color-faint: #8c8788;
-  /* Deep crimson for fills, rules and marks. */
-  --color-accent: #941b2b;
-  /* A lifted crimson for small text and large display words, so contrast holds. */
+  /* Carbon black and deep crimson. */
+  --color-bg: #121214;
+  --color-surface: #19191b;
+  --color-surface-2: #202023;
+  --color-raised: #28282b;
+  --color-line: rgb(240 236 232 / 0.1);
+  --color-line-strong: rgb(240 236 232 / 0.18);
+  --color-fg: #f1ede9;
+  --color-muted: #a3a3a3;
+  --color-faint: #85817f;
+  /* Deep crimson for actions. */
+  --color-accent: #9c1c2c;
+  /* Lifted crimson for small marks and hover accents. */
   --color-accent-2: #d65a66;
-  --color-accent-3: #a6a6a6;
-  /* The red of the official Nixor College shark mark, lifted for dark surfaces. */
+  /* The red of the official Nixor College shark mark. */
   --color-nixor: #c21d24;
 
-  --radius-control: 14px;
-  --radius-control-lg: 16px;
-  --radius-card: 24px;
-  --radius-card-sm: 18px;
-  --radius-window: 20px;
-
-  --shadow-glow: 0 24px 48px -28px rgb(0 0 0 / 0.55);
-
-  --animate-aurora-a: aurora-a 18s ease-in-out infinite alternate;
-  --animate-aurora-b: aurora-b 22s ease-in-out infinite alternate;
-  --animate-aurora-c: aurora-c 26s ease-in-out infinite alternate;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-dash: dash 2.4s linear infinite;
-  --animate-cursor-a: cursor-a 9s ease-in-out infinite;
-  --animate-cursor-b: cursor-b 11s ease-in-out infinite;
-
-  @keyframes aurora-a {
-    from { transform: translate3d(-10%, -6%, 0) scale(1); }
-    to { transform: translate3d(12%, 8%, 0) scale(1.15); }
-  }
-  @keyframes aurora-b {
-    from { transform: translate3d(8%, 6%, 0) scale(1.1); }
-    to { transform: translate3d(-14%, -4%, 0) scale(0.95); }
-  }
-  @keyframes aurora-c {
-    from { transform: translate3d(0, 10%, 0) scale(0.9); }
-    to { transform: translate3d(6%, -10%, 0) scale(1.2); }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  @keyframes dash {
-    to { stroke-dashoffset: -24; }
-  }
-  @keyframes cursor-a {
-    0%, 100% { transform: translate(0, 0); }
-    30% { transform: translate(90px, 30px); }
-    60% { transform: translate(40px, 80px); }
-  }
-  @keyframes cursor-b {
-    0%, 100% { transform: translate(0, 0); }
-    35% { transform: translate(-70px, 50px); }
-    70% { transform: translate(-20px, -30px); }
-  }
+  /* The single corner radius for cards, images, buttons and controls. */
+  --radius-brand: 12px;
 }
 
 @layer base {
-  /* Every rounded rectangle is a squircle. True circles opt out with .round. */
   *,
   *::before,
   *::after {
-    corner-shape: squircle;
     border-color: var(--color-line);
-  }
-  .round,
-  .round::before,
-  .round::after {
-    corner-shape: round;
   }
 
   html {
@@ -106,14 +49,13 @@
     background-color: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
-    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
   ::selection {
-    background: rgb(148 27 43 / 0.5);
+    background: rgb(156 28 44 / 0.55);
     color: #fff;
   }
   button,
@@ -139,218 +81,103 @@
   }
 }
 
-/*
-  The depth edge, as in the Freebuff desktop app: no painted border, an inset
-  1px edge and a 2px highlight along the top so the surface reads as lit from
-  above. It is drawn on ::after so it sits over children that reach the edge.
-  The element must be positioned; change the edge with --depth-edge.
-*/
-@utility depth {
-  border-color: transparent;
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow:
-      inset 0 0 0 1px var(--depth-edge, var(--color-line-strong)),
-      inset 0 2px 0 var(--depth-highlight, rgb(255 255 255 / 0.12));
-    transition: box-shadow 0.25s;
-  }
-}
-
-@utility text-balance {
-  text-wrap: balance;
-}
-@utility text-pretty {
-  text-wrap: pretty;
-}
-
-/* Soft noise, for a layer inside the hero and CTA backdrops. */
-@utility noise {
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-/* A fine grid that fades out towards the edges. */
-@utility grid-lines {
-  background-image:
-    linear-gradient(to right, rgb(255 228 224 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 228 224 / 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
-}
-
-/* Gradient text for a highlighted word. */
-@utility text-gradient {
-  background: linear-gradient(100deg, #ffffff 0%, #ffc9c4 40%, #ff6b5e 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.section-mask {
-  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-}
-
-/*
-  Hero opening reveal. Letters rise, fade in and clear a small blur, 30 ms
-  apart. The sentence and buttons follow. All runs once and ends by about
-  1.2 s. The text stays normal HTML, so it is there without JavaScript.
-*/
-.hero-letter {
-  display: inline-block;
-  opacity: 0;
-  animation: hero-letter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--i, 0) * 30ms);
-}
-.hero-rise {
-  opacity: 0;
-  animation: hero-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--delay, 0ms);
-}
-@keyframes hero-letter {
-  from {
-    opacity: 0;
-    transform: translateY(0.3em);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-letter,
-  .hero-rise {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-/*
-  Micro-interactions. One set of timing values for buttons, links and cards.
-  Hover colour and arrow moves use --motion-fast; press and release use the
-  same curve. Hover effects run only on devices with a fine pointer.
-*/
 :root {
-  --motion-fast: 150ms;
+  --motion-fast: 180ms;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-arrow: 2px;
-  --motion-press: 0.97;
   --focus-ring: #ffb4ad;
   --focus-offset: 3px;
 }
 
-a,
-button,
-[role='button'] {
-  transition-property: transform, color, background-color, border-color, opacity, box-shadow;
-  transition-duration: var(--motion-fast);
-  transition-timing-function: var(--motion-ease);
+/* Actions. One radius, normal case, red only for the primary action. */
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-brand);
+  padding: 0.625rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
 }
-a:active,
-button:active,
-[role='button']:active {
-  transform: scale(var(--motion-press));
-  transition-duration: 0ms;
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #fff;
 }
-button:disabled:active {
-  transform: none;
+.btn-primary:hover {
+  background-color: #a62335;
+}
+.btn-ghost {
+  border: 1px solid var(--color-line-strong);
+  background-color: transparent;
+  color: var(--color-fg);
+}
+.btn-ghost:hover {
+  border-color: rgb(240 236 232 / 0.34);
+  background-color: rgb(255 255 255 / 0.05);
 }
 
 .arrow {
   transition: transform var(--motion-fast) var(--motion-ease);
 }
-
-.micro-card {
-  transition:
-    background-color var(--motion-fast) var(--motion-ease),
-    border-color var(--motion-fast) var(--motion-ease);
-}
-
 @media (hover: hover) and (pointer: fine) {
   a:hover .arrow-right,
-  button:hover .arrow-right,
-  [role='button']:hover .arrow-right {
-    transform: translateX(var(--motion-arrow));
+  button:hover .arrow-right {
+    transform: translateX(2px);
   }
   a:hover .arrow-left,
-  button:hover .arrow-left,
-  [role='button']:hover .arrow-left {
-    transform: translateX(calc(var(--motion-arrow) * -1));
+  button:hover .arrow-left {
+    transform: translateX(-2px);
   }
   a:hover .arrow-down,
-  button:hover .arrow-down,
-  [role='button']:hover .arrow-down {
-    transform: translateY(var(--motion-arrow));
+  button:hover .arrow-down {
+    transform: translateY(2px);
   }
   a:hover .arrow-up-right,
-  button:hover .arrow-up-right,
-  [role='button']:hover .arrow-up-right {
-    transform: translate(var(--motion-arrow), calc(var(--motion-arrow) * -1));
-  }
-  .micro-card:hover {
-    background-color: var(--color-surface-2);
-  }
-}
-
-/* Ready-made states for a button whose click takes time. */
-.async-button[data-state='loading'] {
-  opacity: 0.8;
-}
-.async-button[data-state='success'] {
-  background-color: #a6a6a6;
-  color: #1b1b1d;
-}
-.async-button[data-state='error'] {
-  background-color: #5c141a;
-  color: #fff;
-}
-.async-button .spinner {
-  animation: spin 0.9s linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+  button:hover .arrow-up-right {
+    transform: translate(2px, -2px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  a:active,
-  button:active,
-  [role='button']:active,
-  .arrow,
-  .micro-card {
-    transition: none;
-  }
   a:hover .arrow,
-  button:hover .arrow,
-  [role='button']:hover .arrow {
+  button:hover .arrow {
     transform: none;
   }
-  .async-button .spinner {
+}
+
+/* Subtle first-paint fade for the hero text. */
+.fade-up {
+  animation: fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
 
 /*
   Shark-fin cursor. The component adds .nsg-cursor to <html> only on devices
-  with a fine pointer, so touch devices keep their normal behaviour.
+  with a fine pointer and only when reduced motion is off. The fin is small,
+  red and sits at the pointer tip. Over links, buttons and fields it fades out
+  and the native cursor comes back, so it never hides text or controls.
 */
 .shark-cursor {
   position: fixed;
@@ -360,50 +187,53 @@ button:disabled:active {
   pointer-events: none;
   opacity: 0;
   will-change: transform;
-  transition: opacity 0.15s ease;
+  transition: opacity 0.2s ease;
 }
 .shark-cursor.is-visible {
   opacity: 1;
 }
+.shark-cursor.is-over {
+  opacity: 0;
+}
 .shark-cursor svg {
   display: block;
-  margin: -3px 0 0 -14px;
+  margin: -2px 0 0 -10px;
   overflow: visible;
-  transform-origin: 14px 3px;
-  transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
+  transform-origin: 10px 2px;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5));
 }
 .shark-cursor-fin {
-  fill: #991f2b;
-  stroke: #a6a6a6;
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-  transition:
-    fill 0.18s ease,
-    stroke 0.18s ease;
-}
-.shark-cursor.is-hover svg {
-  transform: translateY(-1px) rotate(-5deg) scale(1.1);
-}
-.shark-cursor.is-hover .shark-cursor-fin {
-  fill: #a6a6a6;
-  stroke: #1b1b1d;
+  fill: #b3202e;
 }
 .shark-cursor.is-down svg {
-  transform: scale(0.92);
+  transform: scale(0.9);
   transition-duration: 0.08s;
 }
 
 @media (hover: hover) and (pointer: fine) {
   html.nsg-cursor,
   html.nsg-cursor * {
-    cursor: none !important;
+    cursor: none;
+  }
+  html.nsg-cursor a,
+  html.nsg-cursor button,
+  html.nsg-cursor [role='button'],
+  html.nsg-cursor summary,
+  html.nsg-cursor label {
+    cursor: pointer;
+  }
+  html.nsg-cursor input,
+  html.nsg-cursor textarea,
+  html.nsg-cursor select {
+    cursor: auto;
   }
 }
 
 /*
-  3D shark background. Fixed behind all page content, never takes pointer
-  events. The canvas is transparent so the site background stays visible.
+  Static shark emblem behind the page. No canvas, no animation, no scroll
+  drift. It stays centred and faint so the dark brand stays present without
+  competing with the content.
 */
 .shark-layer {
   position: fixed;
@@ -411,143 +241,26 @@ button:disabled:active {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  background: radial-gradient(62% 56% at 70% 28%, rgb(156 28 44 / 0.1) 0%, transparent 70%);
 }
-.shark-atmosphere {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(58% 55% at 68% 42%, rgb(153 31 43 / 0.16) 0%, transparent 70%),
-    radial-gradient(75% 65% at 30% 72%, rgb(27 27 29 / 0.75) 0%, transparent 78%),
-    linear-gradient(to bottom, rgb(27 27 29 / 0.35) 0%, rgb(27 27 29 / 0.5) 100%);
-}
-/* Flat obsidian scrim between the background and the page text. It keeps
-   type contrast strong over the emblem without changing the shark itself. */
-.shark-veil {
-  position: absolute;
-  inset: 0;
-  background: rgb(27 27 29 / 0.7);
-}
-.shark-canvas-host,
-.shark-canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.shark-canvas {
-  opacity: 0;
-  animation: shark-fade-in 0.8s ease-out 0.05s both;
-}
-.shark-fallback {
+.shark-emblem {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(59vw, 900px);
+  width: min(50vw, 700px);
   height: auto;
   translate: -50% -50%;
-  opacity: 0.94;
-  transition: opacity 0.5s ease;
+  opacity: 0.09;
+  user-select: none;
 }
-.shark-fallback.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.5s ease,
-    visibility 0s linear 0.5s;
-}
-@keyframes shark-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.shark-veil {
+  position: absolute;
+  inset: 0;
+  background: rgb(18 18 20 / 0.3);
 }
 @media (max-width: 900px) {
-  /* The emblem is dimmer and smaller on phones, so text stays easy to read. */
-  .shark-canvas-host {
-    opacity: 0.5;
+  .shark-emblem {
+    width: 86vw;
+    opacity: 0.07;
   }
-  .shark-fallback {
-    left: 50%;
-    top: 50%;
-    width: 88vw;
-    opacity: 0.6;
-  }
-}
-/* No scrollbar on the quick-link strip on phones. */
-@utility no-scrollbar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shark-canvas {
-    animation: none;
-    opacity: 1;
-  }
-  .shark-fallback {
-    transition: none;
-  }
-}
-
-/*
-  Scroll-linked page. ScrollMotion.tsx writes transform directly on the
-  background layers, the hero foreground and the pinned tiles. The dark theme
-  and the shark background stay the same. Only the elements that move keep a
-  permanent compositor layer.
-*/
-
-/* Background layer: slow. The shark backdrop drifts down behind the page. */
-.shark-atmosphere,
-.shark-canvas-host,
-.shark-fallback,
-.hero-fg {
-  will-change: transform;
-}
-
-/*
-  Pinned next section. The wrapper is one screen taller than its sticky
-  stage, so the stage holds still for one screen of normal scrolling while
-  ScrollMotion changes the focus of the tiles. No scroll is captured.
-*/
-.pin-wrap {
-  height: calc(200svh - 73px);
-}
-.pin-stage {
-  position: sticky;
-  top: 73px;
-  display: flex;
-  height: calc(100svh - 73px);
-  align-items: center;
-}
-.pin-tile {
-  will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pin-wrap {
-    height: auto;
-  }
-  .pin-stage {
-    position: static;
-    height: auto;
-    padding: 48px 0;
-  }
-  .shark-atmosphere,
-  .shark-canvas-host,
-  .shark-fallback,
-  .pin-tile,
-  .hero-fg {
-    opacity: 1;
-    transform: none;
-    will-change: auto;
-  }
-}
-
-/* The wing marquee pauses while it is off screen. */
-.marquee.is-paused {
-  animation-play-state: paused;
 }

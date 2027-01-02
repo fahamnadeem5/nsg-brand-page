@@ -1,7 +1,8 @@
-Put licensed Century Gothic web font files in this folder:
+The site uses Century Gothic for headings and body.
 
-  century-gothic-regular.woff2  (weight 400)
-  century-gothic-bold.woff2     (weight 700)
+It asks for the installed 'Century Gothic' font first (Windows and macOS),
+then Questrial from Google Fonts as a web fallback, then the system
+sans-serif. No font files are stored in this folder.
 
-src/styles.css loads them with @font-face. Until the files are here, the site
-uses an installed Century Gothic, then Questrial, then the system sans-serif.
+To self-host Century Gothic, add licensed woff2 files here and declare them
+with @font-face in src/styles.css before the Questrial fallback.

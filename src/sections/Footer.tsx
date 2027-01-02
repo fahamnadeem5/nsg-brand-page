@@ -7,7 +7,7 @@ import { Link, usePathname } from '../lib/router'
 function FooterLink({ label, href }: { label: string; href: string }) {
   const pathname = usePathname().replace(/\/+$/, '') || '/'
   const to = href.startsWith('/#') && pathname === '/' ? href.slice(1) : href
-  const className = 'text-[14px] text-muted transition-colors hover:text-fg'
+  const className = 'text-[15px] text-muted transition-colors hover:text-fg'
   if (to.startsWith('/')) {
     return (
       <Link to={to} className={className}>
@@ -22,22 +22,28 @@ function FooterLink({ label, href }: { label: string; href: string }) {
   )
 }
 
-/*
-  Footer in the Nixor College home page layout: contact columns with small
-  marks on the left and the Nixor shark mark on the right. NSG details replace
-  the college contact details.
-*/
 export function Footer() {
   return (
-    <footer className="border-t border-line pb-12 pt-16">
+    <footer className="border-t border-line pb-12 pt-20">
       <Container>
-        <div className="grid gap-8 md:grid-cols-[1.05fr_0.95fr_1fr] md:gap-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-6">
+          {/* Brand */}
+          <div className="lg:col-span-5">
+            <Logo />
+            <p className="mt-6 max-w-xs text-[15px] leading-[1.7] text-muted">{footer.blurb}</p>
+            <p className="mt-4 text-[14px] text-faint">{brand.tagline}</p>
+            <div className="mt-8 inline-flex items-center gap-2.5">
+              <img src="/nixor-shark.svg" alt="" aria-hidden="true" className="h-6 w-auto" />
+              <span className="font-display text-[17px] text-fg">Nixor College</span>
+            </div>
+          </div>
+
           {/* Visit */}
-          <div>
-            <p className="text-[11.5px] font-bold uppercase tracking-[0.2em] text-fg">Visit us</p>
-            <div className="mt-4 flex flex-col gap-4">
+          <div className="lg:col-span-3">
+            <p className="text-[14px] text-faint">Visit us</p>
+            <div className="mt-5 flex flex-col gap-5">
               {footer.visit.map((place) => (
-                <p key={place.campus} className="text-[14px] leading-[1.7] text-muted">
+                <p key={place.campus} className="text-[15px] leading-[1.7] text-muted">
                   <span className="block font-bold text-fg">{place.campus}</span>
                   {place.lines.map((line) => (
                     <span key={line} className="block">
@@ -50,41 +56,30 @@ export function Footer() {
           </div>
 
           {/* Follow and site links */}
-          <div>
-            <p className="text-[11.5px] font-bold uppercase tracking-[0.2em] text-fg">Follow NSG</p>
+          <div className="lg:col-span-4">
+            <p className="text-[14px] text-faint">Follow NSG</p>
             <a
               href={instagram.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2.5 text-[14px] text-muted transition-colors hover:text-fg"
+              className="mt-5 inline-flex items-center gap-2.5 text-[15px] text-muted transition-colors hover:text-fg"
             >
               <span className="grid size-8 place-items-center rounded-full border border-line-strong text-fg">
                 <InstagramIcon className="size-4" />
               </span>
               {instagram.handle} (opens in a new tab)
             </a>
-            <nav aria-label="Footer" className="mt-6 flex flex-col gap-2">
+            <nav aria-label="Footer" className="mt-7 flex flex-col items-start gap-3">
               {footer.links.map((link) => (
                 <FooterLink key={link.label} label={link.label} href={link.href} />
               ))}
             </nav>
           </div>
-
-          {/* Brand */}
-          <div className="md:text-right">
-            <Logo className="md:flex-row-reverse" />
-            <p className="mt-4 max-w-xs text-[14px] leading-[1.7] text-muted md:ml-auto">{footer.blurb}</p>
-            <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.22em] text-faint">{brand.tagline}</p>
-            <div className="mt-6 inline-flex items-center gap-2.5 md:flex-row-reverse">
-              <img src="/nixor-shark.svg" alt="" aria-hidden="true" className="h-6 w-auto" />
-              <span className="font-display text-[17px] tracking-[-0.01em] text-fg">Nixor College</span>
-            </div>
-          </div>
         </div>
 
-        <div className="mt-12 flex flex-col-reverse items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
-          <p className="text-[13px] text-faint">{footer.legal}</p>
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-faint">Session {nav.session}</p>
+        <div className="mt-16 flex flex-col-reverse items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+          <p className="text-[14px] text-faint">{footer.legal}</p>
+          <p className="text-[14px] text-faint">Session {nav.session}</p>
         </div>
       </Container>
     </footer>

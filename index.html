@@ -4,25 +4,43 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#1b1b1d" />
+    <meta name="theme-color" content="#121214" />
     <title>NSG · Nixor Student Government</title>
     <meta name="description" content="The Nixor Student Government (NSG) at Nixor College. Not an official Nixor College website." />
+
+    <!-- Social preview. The image is 1200x630 and uses the NSG logo. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nixor Student Government" />
+    <meta property="og:title" content="NSG · Nixor Student Government" />
+    <meta property="og:description" content="The Nixor Student Government (NSG) at Nixor College. One campus. One voice. One standard." />
+    <meta property="og:url" content="https://nsg-tan-pi.vercel.app/" />
+    <meta property="og:image" content="https://nsg-tan-pi.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NSG logo on a dark background, with the words Nixor Student Government" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NSG · Nixor Student Government" />
+    <meta name="twitter:description" content="The Nixor Student Government (NSG) at Nixor College. One campus. One voice. One standard." />
+    <meta name="twitter:image" content="https://nsg-tan-pi.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="NSG logo on a dark background, with the words Nixor Student Government" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Manrope for body text, navigation and buttons. -->
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/png" href="/nsg-logo.png" />
+    <!-- Questrial is the web fallback for Century Gothic. -->
+    <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <div id="root">
       <!-- Static fallback. Shown only if the app script does not run. -->
-      <main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#1b1b1d;color:#f0ece8;font-family:'Manrope',system-ui,sans-serif">
+      <main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#121214;color:#f1ede9;font-family:'Century Gothic','Questrial',system-ui,sans-serif">
         <p style="margin:0;font-weight:700;font-size:22px">Here to Serve!</p>
         <h1 style="margin:0;font-size:clamp(32px,6vw,52px);line-height:1.04">Nixor Student Government</h1>
-        <p style="margin:0;color:#a6a6a6">The student body of Nixor College. One campus. One voice. One standard.</p>
+        <p style="margin:0;color:#a3a3a3">The student body of Nixor College. One campus. One voice. One standard.</p>
         <p style="margin:0">
           <a href="#rentals" style="color:#d65a66;margin-right:16px">Rent a Space</a>
-          <a href="/events" style="color:#f0ece8">See Events</a>
+          <a href="/events" style="color:#f1ede9">See Events</a>
         </p>
       </main>
     </div>

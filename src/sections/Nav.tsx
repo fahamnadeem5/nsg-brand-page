@@ -30,7 +30,7 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
       <Container className="relative flex h-[72px] items-center justify-between gap-4">
         <Logo />
-        <ul className="hidden items-stretch gap-2 lg:flex">
+        <ul className="hidden items-stretch gap-1 lg:flex">
           {nav.links.map((link) => (
             <NavLink key={link.label} label={link.label} href={link.href} />
           ))}
@@ -47,7 +47,7 @@ export function Nav() {
           </a>
           <a
             href={useSectionHref(nav.cta.href)}
-            className="hidden h-10 items-center rounded-[8px] bg-accent px-6 text-[11.5px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#a62335] sm:inline-flex"
+            className="hidden h-10 items-center rounded-brand bg-accent px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#a62335] sm:inline-flex"
           >
             {nav.cta.label}
           </a>
@@ -70,11 +70,11 @@ export function Nav() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
             className="border-t border-line bg-bg lg:hidden"
           >
             <Container className="py-4">
-              <ul className="grid grid-cols-2 gap-x-4">
+              <ul className="grid grid-cols-2 gap-x-6">
                 {nav.links.map((link) => (
                   <MobileLink key={link.label} label={link.label} href={link.href} onNavigate={() => setOpen(false)} />
                 ))}
@@ -84,14 +84,12 @@ export function Nav() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="mt-3 flex h-12 items-center gap-2.5 border-t border-line px-1 pt-1 text-[15px] text-fg transition-colors hover:text-white"
+                className="mt-3 flex h-12 items-center gap-2.5 border-t border-line px-1 pt-1 text-[16px] text-fg transition-colors hover:text-white"
               >
                 <InstagramIcon className="size-5" />
                 {instagram.handle}
               </a>
-              <p className="mt-2 border-t border-line px-1 pt-3 text-[11px] font-medium uppercase tracking-[0.18em] text-faint">
-                Session {nav.session}
-              </p>
+              <p className="mt-2 border-t border-line px-1 pt-3 text-[13px] text-faint">Session {nav.session}</p>
             </Container>
           </motion.div>
         )}
@@ -103,13 +101,13 @@ export function Nav() {
 function NavLink({ label, href }: { label: string; href: string }) {
   const to = useSectionHref(href)
   const className =
-    'group relative inline-flex h-[72px] items-center px-4 text-[12px] font-bold uppercase tracking-[0.12em] text-fg/75 transition-colors hover:text-fg'
+    'group relative inline-flex h-[72px] items-center px-3.5 text-[15px] text-fg/75 transition-colors hover:text-fg'
   const inner = (
     <>
       {label}
       <span
         aria-hidden
-        className="absolute inset-x-4 bottom-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+        className="absolute inset-x-3.5 bottom-0 h-px origin-left scale-x-0 bg-accent-2 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
       />
     </>
   )
@@ -134,7 +132,7 @@ function NavLink({ label, href }: { label: string; href: string }) {
 function MobileLink({ label, href, onNavigate }: { label: string; href: string; onNavigate: () => void }) {
   const to = useSectionHref(href)
   const className =
-    'flex h-12 items-center border-b border-line text-[14px] font-bold uppercase tracking-[0.1em] text-fg transition-colors hover:text-white'
+    'flex h-12 items-center border-b border-line text-[16px] text-fg transition-colors hover:text-white'
   if (to.startsWith('/')) {
     return (
       <li>

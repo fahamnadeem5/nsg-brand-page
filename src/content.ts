@@ -36,8 +36,8 @@ export const hero = {
   // Headline shown in the display serif. The three words are set in red,
   // cream and red, like the Nixor home page headline.
   headline: ['here', 'to', 'serve.'],
-  // Team photo. It sits in the right column of the hero, at full 4:3 frame.
-  backdrop: '/team/cabinet-1.jpg',
+  // Team photo. It sits full width at the top of the hero, at its natural 4:3 frame.
+  backdrop: '/team/cabinet-1-1280.webp',
   backdropAlt: 'The NSG cabinet on campus at Nixor College',
   photoCaption: 'The NSG cabinet · Session 2026–2027',
   footnote: 'Sample brand page. Not an official Nixor College website.',
@@ -51,8 +51,28 @@ export const hero = {
 // The quick-link strip under the hero, in the same place as the quick links
 // on the Nixor College home page.
 export const quickLinks = [
-  { label: 'The Cabinet', href: '/#top', kind: 'photo', image: '/team/cabinet-1.jpg', alt: 'The NSG cabinet at Nixor College', position: '50% 38%' },
-  { label: 'The Wings', href: '/#wings', kind: 'photo', image: '/team/cabinet-2.jpg', alt: 'The NSG cabinet on the campus steps', position: '50% 30%' },
+  {
+    label: 'The Cabinet',
+    href: '/#top',
+    kind: 'photo',
+    image: '/team/cabinet-1-768.webp',
+    srcSet: '/team/cabinet-1-480.webp 480w, /team/cabinet-1-768.webp 768w, /team/cabinet-1-1280.webp 1280w',
+    width: 768,
+    height: 576,
+    alt: 'The NSG cabinet at Nixor College',
+    position: '50% 38%',
+  },
+  {
+    label: 'The Wings',
+    href: '/#wings',
+    kind: 'photo',
+    image: '/team/cabinet-2-768.webp',
+    srcSet: '/team/cabinet-2-480.webp 480w, /team/cabinet-2-768.webp 768w, /team/cabinet-2-960.webp 960w',
+    width: 768,
+    height: 1024,
+    alt: 'The NSG cabinet on the campus steps',
+    position: '50% 30%',
+  },
   { label: 'The Identity', href: '/#identity', kind: 'logo' },
   { label: 'Events', href: '/events', kind: 'word', word: 'Events' },
   { label: 'NSG Rentals', href: '/#rentals', kind: 'word', word: 'Rentals' },

@@ -9,8 +9,7 @@ import './styles.css'
 document.addEventListener('touchstart', () => {}, { passive: true })
 
 // On phones the address bar hides and shows while scrolling and fires a resize
-// each time. Do not re-measure every scroll trigger on those small resizes;
-// that caused a refresh and a jump in the middle of a scroll.
+// each time. Do not re-measure every scroll trigger on those small resizes.
 ScrollTrigger.config({ ignoreMobileResize: true })
 
 createRoot(document.getElementById('root')!).render(
@@ -19,5 +18,5 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 )
 
-// Re-measure scroll triggers after the web fonts load, so reveal points stay exact.
+// Re-measure reveal points after the web fonts load, so they stay exact.
 document.fonts?.ready.then(() => ScrollTrigger.refresh())

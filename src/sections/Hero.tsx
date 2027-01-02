@@ -1,153 +1,80 @@
-import { motion } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { useState, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 
 import { Container } from '../components/Container'
-import { Parallax } from '../components/Parallax'
 import { Link } from '../lib/router'
 import { brand, hero } from '../content'
 
-const ease = [0.22, 1, 0.36, 1] as const
-
-// The headline as words of letters, numbered 0..n so each letter can start
-// 30 ms after the one before it.
-let letterNumber = 0
-const titleLetters = hero.title.split(' ').map((word) =>
-  word.split('').map((char) => ({ char, index: letterNumber++ })),
-)
-
-// Headline words, each in its own colour, like the Nixor home page line.
-const headlineColors = ['text-accent-2', 'text-fg', 'text-accent-2']
-
-// Cabinet photo. If the file is missing, the dark surface still carries the frame.
-function CabinetPhoto({ className }: { className?: string }) {
-  const [failed] = useState(false)
-  if (failed) return null
-  return <img src={hero.backdrop} alt={hero.backdropAlt} decoding="async" className={className} />
-}
-
 /*
-  Home hero, built on the Nixor College home page composition: a large
-  lowercase serif headline across the top, then a two-column row with the
-  text on the left and the big landscape photo on the right. The NSG red and
-  black brand stays. The photo sits in its own column, so it is always whole
-  and no text covers a face.
+  Home hero. A full-width team photo at its natural 4:3 frame, with no crop,
+  zoom, parallax or overlay. The headline, copy and actions sit below it.
 */
 export function Hero() {
+  const headline = hero.headline.join(' ')
+
   return (
-    <section id="top" data-hero className="@container relative isolate overflow-hidden pt-[73px]">
-      {/* Content layer: normal scroll speed. */}
-      <Container className="pt-12 sm:pt-16">
-        {/* Headline row */}
-        <div className="flex items-end justify-between gap-6">
-          <h1
-            aria-label={hero.tagline}
-            className="font-display text-[clamp(56px,9vw,120px)] font-normal leading-[0.9] tracking-[-0.035em] text-fg"
-          >
-            <span aria-hidden="true">
-              {hero.headline.map((word, i) => (
-                <span key={word}>
-                  <span
-                    className={`hero-rise inline-block ${headlineColors[i] ?? 'text-fg'}`}
-                    style={{ '--delay': `${120 + i * 90}ms` } as CSSProperties}
-                  >
-                    {word}
-                  </span>
-                  {i < hero.headline.length - 1 ? ' ' : null}
-                </span>
-              ))}
-            </span>
-          </h1>
-          <p className="hidden shrink-0 pb-2 text-right text-[11px] font-medium uppercase leading-[1.7] tracking-[0.2em] text-muted sm:block">
-            Nixor Student Government
-            <br />
-            Session {hero.session.replace('Session ', '')}
-          </p>
-        </div>
+    <section id="top" className="pt-[72px]">
+      <figure className="relative">
+        <picture>
+          <source
+            type="image/webp"
+            srcSet="/team/cabinet-1-480.webp 480w, /team/cabinet-1-768.webp 768w, /team/cabinet-1-1280.webp 1280w"
+            sizes="100vw"
+          />
+          <img
+            src="/team/cabinet-1-1280.webp"
+            width={1280}
+            height={960}
+            alt={hero.backdropAlt}
+            fetchPriority="high"
+            decoding="async"
+            className="block h-auto w-full"
+          />
+        </picture>
+      </figure>
 
-        {/* Copy and photo row */}
-        <div className="mt-8 grid items-start gap-8 border-t border-line-strong pt-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-center lg:gap-12 lg:pt-12 xl:gap-16">
-          <div className="order-2 lg:order-1">
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease }}
-              className="flex items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-muted"
-            >
-              <span aria-hidden className="h-px w-6 bg-accent-2" />
-              {brand.name}
-            </motion.p>
+      <Container className="pt-10 sm:pt-16 lg:pt-20">
+        <h1
+          aria-label={hero.tagline}
+          className="fade-up font-display text-[clamp(52px,10.5vw,144px)] font-normal leading-[0.92] tracking-[-0.03em] text-fg"
+        >
+          <span aria-hidden="true">{headline}</span>
+        </h1>
 
-            <h2 className="mt-4 text-balance text-[32px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[40px]">
-              <span aria-hidden="true">
-                {titleLetters.map((word, wordIndex) => (
-                  <span key={wordIndex}>
-                    <span className="inline-block whitespace-nowrap">
-                      {word.map((item) => (
-                        <span key={item.index} className="hero-letter" style={{ '--i': item.index } as CSSProperties}>
-                          {item.char}
-                        </span>
-                      ))}
-                    </span>
-                    {wordIndex < titleLetters.length - 1 ? ' ' : null}
-                  </span>
-                ))}
-              </span>
+        <div className="mt-10 grid gap-10 border-t border-line pt-8 sm:mt-14 lg:mt-16 lg:grid-cols-12 lg:gap-x-6 lg:pt-10">
+          <div className="fade-up lg:col-span-6" style={{ '--delay': '120ms' } as CSSProperties}>
+            <p className="text-[15px] text-muted">{brand.name}</p>
+            <h2 className="mt-4 max-w-[16ch] text-balance font-display text-[clamp(28px,3.4vw,44px)] font-normal leading-[1.08] tracking-[-0.02em] text-fg">
+              {hero.title}
             </h2>
-
-            <p
-              className="hero-rise mt-4 max-w-[40ch] text-pretty text-[16px] leading-[1.75] text-muted sm:text-[17px]"
-              style={{ '--delay': '520ms' } as CSSProperties}
-            >
+            <p className="mt-5 max-w-[46ch] text-pretty text-[17px] leading-[1.75] text-muted sm:text-[19px]">
               {hero.description}
             </p>
+            <p className="mt-6 text-[13px] leading-[1.7] text-faint">{hero.footnote}</p>
+          </div>
 
-            <div
-              className="hero-rise mt-8 flex flex-col gap-4 sm:flex-row"
-              style={{ '--delay': '660ms' } as CSSProperties}
-            >
-              <a
-                href={hero.links[0].href}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-accent px-8 text-[12.5px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#a62335]"
-              >
+          <div
+            className="fade-up flex flex-col gap-8 lg:col-span-5 lg:col-start-8 lg:items-end"
+            style={{ '--delay': '220ms' } as CSSProperties}
+          >
+            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
+              <a href={hero.links[0].href} className="btn btn-primary">
                 {hero.links[0].label}
                 <ArrowDown className="arrow arrow-down size-4" />
               </a>
-              <Link
-                to={hero.links[1].href}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-line-strong bg-transparent px-8 text-[12.5px] font-bold uppercase tracking-[0.1em] text-fg transition-colors hover:border-white/40 hover:bg-white/[0.06]"
-              >
+              <Link to={hero.links[1].href} className="btn btn-ghost">
                 {hero.links[1].label}
                 <ArrowUpRight className="arrow arrow-up-right size-4" />
               </Link>
             </div>
-
-            <p className="mt-8 text-[12px] leading-[1.7] text-faint">{hero.footnote}</p>
-          </div>
-
-          {/* Foreground layer: faster. ScrollMotion moves this wrapper. */}
-          <div className="hero-fg order-1 lg:order-2">
-            <motion.figure
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.12, ease }}
-              className="group"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] border border-line bg-surface">
-                <Parallax className="absolute -inset-[6%]" amount={4}>
-                  <CabinetPhoto className="block size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-[1.02]" />
-                </Parallax>
-              </div>
-              <figcaption className="mt-4 flex items-center justify-between gap-4 text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted">
-                <span>{hero.photoCaption}</span>
-                <span>Karachi</span>
-              </figcaption>
-            </motion.figure>
+            <div className="flex flex-col gap-1.5 text-[14px] leading-[1.6] text-muted lg:items-end lg:text-right">
+              <span>{hero.photoCaption}</span>
+              <span>Karachi</span>
+            </div>
           </div>
         </div>
 
-        {/* Session strip */}
-        <div className="mt-12 flex items-center justify-between gap-4 border-t border-line pb-8 pt-4 text-[11px] font-medium uppercase tracking-[0.2em] text-muted sm:mt-16">
+        <div className="mt-14 flex items-center justify-between gap-4 border-t border-line py-8 text-[14px] text-faint">
           <span>{hero.session}</span>
           <span className="hidden sm:inline">{brand.tagline}</span>
           <span>Karachi</span>
