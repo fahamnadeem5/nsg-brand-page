@@ -33,7 +33,7 @@ export function Footer() {
             <p className="mt-6 max-w-xs text-[15px] leading-[1.7] text-muted">{footer.blurb}</p>
             <p className="mt-4 text-[14px] text-faint">{brand.tagline}</p>
             <div className="mt-8 inline-flex items-center gap-2.5">
-              <img src="/nixor-shark.svg" width={24} height={24} alt="" aria-hidden="true" decoding="async" className="h-6 w-auto" />
+              <img src="/nixor-shark.svg" width={24} height={24} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-6 w-auto" />
               <span className="font-display text-[17px] text-fg">Nixor College</span>
             </div>
           </div>
