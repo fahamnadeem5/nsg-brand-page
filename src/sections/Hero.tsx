@@ -35,8 +35,9 @@ function CabinetPhoto({ className }: { className?: string }) {
 */
 export function Hero() {
   return (
-    <section id="top" className="@container relative isolate overflow-hidden pt-[73px]">
-      <Container className="pt-12 sm:pt-16">
+    <section id="top" data-hero className="@container relative isolate overflow-hidden pt-[73px]">
+      {/* Content layer: normal scroll speed. It fades out as the backdrop turns light. */}
+      <Container className="hero-fade pt-12 sm:pt-16">
         {/* Headline row */}
         <div className="flex items-end justify-between gap-6">
           <h1
@@ -124,22 +125,25 @@ export function Hero() {
             <p className="mt-8 text-[12px] leading-[1.7] text-faint">{hero.footnote}</p>
           </div>
 
-          <motion.figure
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.12, ease }}
-            className="group order-1 lg:order-2"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] border border-line bg-surface">
-              <Parallax className="absolute -inset-[6%]" amount={4}>
-                <CabinetPhoto className="block size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-[1.02]" />
-              </Parallax>
-            </div>
-            <figcaption className="mt-4 flex items-center justify-between gap-4 text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted">
-              <span>{hero.photoCaption}</span>
-              <span>Karachi</span>
-            </figcaption>
-          </motion.figure>
+          {/* Foreground layer: faster. ScrollMotion moves this wrapper. */}
+          <div className="hero-fg order-1 lg:order-2">
+            <motion.figure
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.12, ease }}
+              className="group"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] border border-line bg-surface">
+                <Parallax className="absolute -inset-[6%]" amount={4}>
+                  <CabinetPhoto className="block size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-[1.02]" />
+                </Parallax>
+              </div>
+              <figcaption className="mt-4 flex items-center justify-between gap-4 text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted">
+                <span>{hero.photoCaption}</span>
+                <span>Karachi</span>
+              </figcaption>
+            </motion.figure>
+          </div>
         </div>
 
         {/* Session strip */}

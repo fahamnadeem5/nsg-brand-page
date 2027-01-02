@@ -1,10 +1,9 @@
 import { Container } from '../components/Container'
-import { Reveal } from '../components/Reveal'
 import { quickLinks } from '../content'
 import { Link } from '../lib/router'
 
-// Quick-link strip under the hero. Each item has a small framed image and an
-// underlined uppercase caption, like the quick links on the Nixor home page.
+// Quick-link tiles. Each item has a small framed image and an underlined
+// uppercase caption, like the quick links on the Nixor home page.
 function TileBody({ item }: { item: (typeof quickLinks)[number] }) {
   if (item.kind === 'photo') {
     return (
@@ -35,38 +34,55 @@ function TileBody({ item }: { item: (typeof quickLinks)[number] }) {
   )
 }
 
+function TileInner({ item }: { item: (typeof quickLinks)[number] }) {
+  const body = (
+    <>
+      <span className="relative block aspect-[4/3] overflow-hidden rounded-[8px] border border-line bg-surface">
+        <TileBody item={item} />
+      </span>
+      <span className="mt-4 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-fg underline decoration-1 underline-offset-[5px] transition-colors group-hover:text-accent-2">
+        {item.label}
+      </span>
+    </>
+  )
+  if (item.href.startsWith('/')) {
+    return (
+      <Link to={item.href} className="group block">
+        {body}
+      </Link>
+    )
+  }
+  return (
+    <a href={item.href} className="group block">
+      {body}
+    </a>
+  )
+}
+
+/*
+  The next section after the hero is pinned. The wrapper is one screen taller
+  than the sticky stage, so normal scrolling holds the stage still for one
+  screen while ScrollMotion moves the focus from tile to tile. Under reduced
+  motion the stage is static and every tile shows at rest.
+*/
 export function QuickLinks() {
   return (
-    <section aria-label="Quick links" className="border-t border-line py-8 sm:py-12">
-      <Container>
-        <Reveal>
-          <ul className="no-scrollbar -mx-6 flex snap-x gap-4 overflow-x-auto px-6 sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-6 sm:overflow-visible sm:px-0">
+    <section
+      aria-label="Quick links"
+      data-pin-wrap
+      className="pin-wrap on-paper relative border-t border-line"
+    >
+      <div data-pin-stage className="pin-stage">
+        <Container>
+          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-6 sm:gap-6">
             {quickLinks.map((item) => (
-              <li key={item.label} className="w-[160px] shrink-0 snap-start sm:w-auto">
-                {item.href.startsWith('/') ? (
-                  <Link to={item.href} className="group block">
-                    <span className="relative block aspect-[4/3] overflow-hidden rounded-[8px] border border-line bg-surface">
-                      <TileBody item={item} />
-                    </span>
-                    <span className="mt-4 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-fg underline decoration-1 underline-offset-[5px] transition-colors group-hover:text-accent-2">
-                      {item.label}
-                    </span>
-                  </Link>
-                ) : (
-                  <a href={item.href} className="group block">
-                    <span className="relative block aspect-[4/3] overflow-hidden rounded-[8px] border border-line bg-surface">
-                      <TileBody item={item} />
-                    </span>
-                    <span className="mt-4 block text-[11.5px] font-bold uppercase tracking-[0.12em] text-fg underline decoration-1 underline-offset-[5px] transition-colors group-hover:text-accent-2">
-                      {item.label}
-                    </span>
-                  </a>
-                )}
+              <li key={item.label} data-pin-tile className="pin-tile w-[132px] shrink-0 sm:w-[168px] lg:w-[184px]">
+                <TileInner item={item} />
               </li>
             ))}
           </ul>
-        </Reveal>
-      </Container>
+        </Container>
+      </div>
     </section>
   )
 }

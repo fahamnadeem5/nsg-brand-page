@@ -25,7 +25,7 @@ export function Logo({ className }: { className?: string }) {
     <a
       href={pathname === '/' ? '#top' : '/#top'}
       aria-label={brand.name}
-      className={cx('inline-flex items-center gap-3 text-fg transition-colors hover:text-white', className)}
+      className={cx('inline-flex items-center gap-3 text-fg transition-colors hover:text-accent-2', className)}
     >
       <LogoMark />
       <span className="flex flex-col leading-none">

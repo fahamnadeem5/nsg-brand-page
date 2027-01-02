@@ -7,7 +7,7 @@ import { wings } from '../content'
 export function LogoCloud() {
   const doubled = [...wings.items, ...wings.items]
   return (
-    <section id="wings" className="scroll-mt-24 border-t border-line py-8 sm:py-12">
+    <section id="wings" className="on-paper scroll-mt-24 border-t border-line py-8 sm:py-12">
       <Container>
         <Reveal>
           <div className="flex flex-wrap items-baseline justify-between gap-2">

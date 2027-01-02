@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { Container } from './components/Container'
+import { ScrollMotion } from './components/ScrollMotion'
 import { SharkBackground } from './components/SharkBackground'
 import { SharkCursor } from './components/SharkCursor'
 import { findEvent } from './events'
@@ -18,6 +19,7 @@ import { Rentals } from './sections/Rentals'
 function Home() {
   return (
     <main>
+      <ScrollMotion />
       <Hero />
       <QuickLinks />
       <LogoCloud />

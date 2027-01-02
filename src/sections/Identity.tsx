@@ -9,7 +9,7 @@ const titleTail = comma > 0 ? identity.title.slice(comma + 1).trim() : identity.
 
 export function Identity() {
   return (
-    <section id="identity" className="scroll-mt-24 border-t border-line py-16 sm:py-24">
+    <section id="identity" className="on-paper scroll-mt-24 border-t border-line py-16 sm:py-24">
       <Container>
         <div className="grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-end">
           <Reveal>

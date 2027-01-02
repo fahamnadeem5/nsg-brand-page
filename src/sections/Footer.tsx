@@ -29,7 +29,7 @@ function FooterLink({ label, href }: { label: string; href: string }) {
 */
 export function Footer() {
   return (
-    <footer className="border-t border-line pb-12 pt-16">
+    <footer className="on-paper border-t border-line pb-12 pt-16">
       <Container>
         <div className="grid gap-8 md:grid-cols-[1.05fr_0.95fr_1fr] md:gap-12">
           {/* Visit */}

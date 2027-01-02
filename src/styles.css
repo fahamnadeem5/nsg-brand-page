@@ -19,6 +19,8 @@
   --color-line: rgb(240 236 232 / 0.11);
   --color-line-strong: rgb(240 236 232 / 0.2);
   --color-fg: #f0ece8;
+  /* Warm off-white paper. The light end of the scroll backdrop. */
+  --color-paper: #f0ece8;
   --color-muted: #a6a6a6;
   --color-faint: #8c8788;
   /* Deep crimson for fills, rules and marks. */
@@ -488,5 +490,100 @@ button:disabled:active {
   }
   .shark-fallback {
     transition: none;
+  }
+}
+
+/*
+  Scroll-linked page. One loop (src/components/ScrollMotion.tsx) writes only
+  --nsg-light, --nsg-bg-shift, --nsg-fg-shift and --nsg-hero-fade, and each
+  is used below for opacity or transform only.
+*/
+
+/* Light end of the backdrop, laid over the shark layer. Opacity follows scroll. */
+.scroll-light {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-paper);
+  opacity: var(--nsg-light, 0);
+  will-change: opacity;
+}
+
+/* Background layer: slow. The shark backdrop drifts down behind the page. */
+.shark-atmosphere,
+.shark-canvas-host,
+.shark-fallback {
+  transform: translate3d(0, var(--nsg-bg-shift, 0px), 0);
+  will-change: transform;
+}
+
+/* Hero foreground layer: faster. The cabinet photo rises ahead of the scroll. */
+.hero-fg {
+  transform: translate3d(0, var(--nsg-fg-shift, 0px), 0);
+  will-change: transform;
+}
+
+/* Hero content (normal speed) fades out before the backdrop turns light, so
+   the light text never sits on a mid-tone background. */
+.hero-fade {
+  opacity: var(--nsg-hero-fade, 1);
+  will-change: opacity;
+}
+
+/*
+  Light sections. The tokens flip inside this scope, so the same utilities
+  (text-fg, text-muted, bg-surface, border-line) read correctly on paper.
+  Accent text uses the deep crimson, which holds contrast on the light ground.
+*/
+.on-paper {
+  --color-bg: #f0ece8;
+  --color-surface: #e9e4dd;
+  --color-surface-2: #e3ded6;
+  --color-raised: #dad4cb;
+  --color-line: rgb(27 27 29 / 0.12);
+  --color-line-strong: rgb(27 27 29 / 0.22);
+  --color-fg: #1b1b1d;
+  --color-muted: #4a4a4d;
+  --color-faint: #5c5c61;
+  --color-accent: #941b2b;
+  --color-accent-2: #941b2b;
+  --color-accent-3: #5c5c61;
+  background-color: var(--color-paper);
+  color: var(--color-fg);
+}
+
+/*
+  Pinned next section. The wrapper is one screen taller than its sticky
+  stage, so the stage holds still for one screen of normal scrolling while
+  ScrollMotion changes the focus of the tiles. No scroll is captured.
+*/
+.pin-wrap {
+  height: calc(200svh - 73px);
+}
+.pin-stage {
+  position: sticky;
+  top: 73px;
+  display: flex;
+  height: calc(100svh - 73px);
+  align-items: center;
+}
+.pin-tile {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-wrap {
+    height: auto;
+  }
+  .pin-stage {
+    position: static;
+    height: auto;
+    padding: 48px 0;
+  }
+  .pin-tile,
+  .hero-fg,
+  .hero-fade {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
   }
 }
