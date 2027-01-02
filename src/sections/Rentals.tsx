@@ -41,7 +41,7 @@ export function Rentals() {
                         key={button.label}
                         type="button"
                         disabled
-                        className="inline-flex min-h-12 cursor-not-allowed items-center justify-center gap-2 rounded-brand border border-line-strong bg-transparent px-6 text-[15px] font-bold text-faint"
+                        className="inline-flex min-h-12 cursor-not-allowed items-center justify-center gap-2 rounded-brand border border-line-strong bg-transparent px-6 text-[15px] font-bold text-muted"
                       >
                         {button.label}
                         <span className="rounded-full border border-line-strong px-2 py-0.5 text-[12px] font-medium">

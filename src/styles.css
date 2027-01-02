@@ -70,7 +70,8 @@
     touch-action: manipulation;
   }
   #main:focus-visible {
-    outline: none;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
   }
   ::selection {
     background: rgb(156 28 44 / 0.55);

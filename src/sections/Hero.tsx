@@ -23,6 +23,8 @@ export function Hero() {
           <img
             src="/team/cabinet-1-1280.webp"
             alt={hero.backdropAlt}
+            width={1280}
+            height={960}
             className="absolute inset-0 size-full object-cover object-[50%_40%]"
             loading="eager"
             fetchPriority="high"
@@ -47,6 +49,8 @@ export function Hero() {
             src="/team/cabinet-1-1280.webp"
             alt=""
             aria-hidden="true"
+            width={1280}
+            height={960}
             className="pointer-events-none absolute left-0 top-[calc(80px-16.875cqw)] h-auto w-full max-w-none select-none"
             loading="eager"
             fetchPriority="high"

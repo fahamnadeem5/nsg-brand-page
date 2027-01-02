@@ -1,5 +1,5 @@
 import { Menu, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { Logo } from '../components/Logo'
 import { Container } from '../components/Container'
@@ -16,6 +16,7 @@ function useSectionHref(href: string) {
 
 export function Nav() {
   const [open, setOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -32,6 +33,15 @@ export function Nav() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  // Move focus into the mobile menu when it opens.
+  useEffect(() => {
+    if (!open) return
+    const root = menuRef.current
+    if (!root) return
+    const first = root.querySelector<HTMLElement>('a, button')
+    first?.focus()
   }, [open])
 
   return (
@@ -74,7 +84,14 @@ export function Nav() {
       </Container>
 
       {open && (
-        <div id="mobile-menu" className="sheet border-t border-line bg-bg lg:hidden">
+        <div
+          ref={menuRef}
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          className="sheet border-t border-line bg-bg lg:hidden"
+        >
           <Container className="py-4">
             <ul className="grid grid-cols-2 gap-x-6">
               {nav.links.map((link) => (
